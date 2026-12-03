@@ -3,6 +3,7 @@ let lang = "en", dev = "desktop", page = "home", gid = "safespace", calView = "m
 let filt = {cat: "all", lang: "all", day: "all"}, give = "monthly", gave = false, applied = false, role = null, pop = null, open = {};
 const u = k => (UI[lang] || UI.en)[k] ?? UI.en[k];
 const t = x => x == null ? "" : typeof x === "string" ? x : (x[lang] ?? x.en ?? "");
+const sentences = x => t(x).split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ])/);
 const first = x => t(x).split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ])/)[0];
 const tl = x => x == null ? [] : Array.isArray(x) ? x : (x[lang] ?? x.en ?? []);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -47,7 +48,10 @@ function TopBar() {
 }
 function Header() {
   const nav = [[u("help"), "home#help"], [u("groups"), "home#calendar"], [u("whoWe"), "about"], [u("volunteer"), "volunteer"]];
-  const langs = `<span class="langs">${SITE.languages.map(l => `<button class="lk ${l.code === lang ? "on" : ""}" data-lang="${l.code}">${l.code === "en" ? "EN" : "УК"}</button>`).join("")}</span>`;
+  const names = {en: "English", uk: "Українська"};
+  const langs = isP()
+    ? `<span class="langs">${SITE.languages.filter(l => l.code !== lang).map(l => `<button class="lk" lang="${l.code}" data-lang="${l.code}">${names[l.code]}</button>`).join("")}</span>`
+    : `<span class="langs">${SITE.languages.map(l => `<button class="lk ${l.code === lang ? "on" : ""}" lang="${l.code}" data-lang="${l.code}" aria-pressed="${l.code === lang}">${names[l.code]}</button>`).join("")}</span>`;
   return `<header class="hdr"><div class="wrap bar"><a class="logo" data-go="home"><span class="ph sq"></span>Hugspace</a>
     ${isP() ? "" : `<nav>${nav.map(n => `<a data-go="${n[1]}">${n[0]}</a>`).join("")}</nav>`}
     <span class="sp"></span>${isD() ? `<a class="tel" href="tel:${SITE.contact.phone}">${SITE.contact.phone}</a>` : ""}${langs}
@@ -83,8 +87,8 @@ function GroupRows() {
   const act = g => g.status === "open" ? `<button class="btn fill" data-pop="register:${g.id}">${u("register")}</button>` : `<button class="btn fill" data-pop="wait:${g.id}">${u("waitlist")}</button>`;
   if (isP()) return `<div class="grows">${gs.map(g => `<div class="grow"><h3><a data-go="group:${g.id}">${esc(t(g.name))}</a></h3><p class="mut">${gLine(g)}</p>
     ${DL([[u("nextDate"), nextOf(g)], [u("price"), gPrice(g)]])}${act(g)}</div>`).join("")}</div>`;
-  return `<table class="gtable"><thead><tr><th>Group</th><th>${u("nextDate")}</th><th>${u("price")}</th>${isT() ? "" : `<th>${u("lang")}</th>`}<th></th></tr></thead><tbody>
-    ${gs.map(g => `<tr><td><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a><span class="mut">${gLine(g)}</span></td><td>${nextOf(g)}</td><td>${gPrice(g)}</td>${isT() ? "" : `<td>${gLang(g).map(langName).join(", ")}</td>`}<td class="r">${act(g)}</td></tr>`).join("")}</tbody></table>`;
+  return `<table class="gtable"><thead><tr><th>Group</th><th>${u("nextDate")}</th><th>${u("price")}</th>${isT() ? "" : `<th>${u("lang")}</th>`}</tr></thead><tbody>
+    ${gs.map(g => `<tr><td><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a><span class="mut">${gLine(g)}</span><div>${act(g)}</div></td><td>${nextOf(g)}</td><td>${gPrice(g)}</td>${isT() ? "" : `<td>${gLang(g).map(langName).join(", ")}</td>`}</tr>`).join("")}</tbody></table>`;
 }
 function CalControls(withFilters) {
   return `<div class="calctl"><button class="btn" data-cal="today">Today</button><button class="btn" data-cal="prev">Previous</button><span class="mo">${u("month")[month + 1]} ${year}</span><button class="btn" data-cal="next">Next</button>
@@ -97,7 +101,7 @@ function Month(onlyG) {
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const ss = list.filter(s => s.d.toDateString() === d.toDateString());
-    h += `<div class="day ${d.getMonth() !== month ? "out" : ""} ${d.toDateString() === TODAY.toDateString() ? "today" : ""}"><span class="n">${d.getDate()}</span>${ss.map(s => `<button class="ev" data-pop="session:${s.g.id}:${+s.d}">${s.g.schedule.time || ""} ${esc(short(s.g))}</button>`).join("")}</div>`;
+    h += `<div class="day ${d.getMonth() !== month ? "out" : ""} ${d.toDateString() === TODAY.toDateString() ? "today" : ""}"><span class="n">${d.getDate()}</span>${ss.map(s => d < TODAY ? `<span class="past-ev">${s.g.schedule.time || ""} ${esc(short(s.g))}</span>` : `<button class="ev" data-pop="session:${s.g.id}:${+s.d}">${s.g.schedule.time || ""} ${esc(short(s.g))}</button>`).join("")}</div>`;
   }
   return h + `</div>`;
 }
@@ -121,26 +125,31 @@ function Calendar(onlyG) {
 /* ---------- pages ---------- */
 function Home() {
   const ms = SITE.mainService, counts = c => SITE.groups.filter(g => g.category === c).length;
-  const booking = `<div class="embed"><b>Book a free one-on-one call</b><span>Booking calendar (Acuity): pick a day and time</span></div>`;
-  const introText = `<h1>${t(SITE.tagline)}</h1><p class="lead">${first(SITE.about.why[0])} ${t(SITE.about.who[2])}</p><p>${t(SITE.promise)}</p>
-    <ul class="progs">${SITE.about.programs.map(p => `<li><b>${t(p.name)}</b><span class="mut">${t(p.sub)}${p.status === "soon" ? ", coming soon" : ""}</span></li>`).join("")}</ul>
-    <div class="acts"><a class="btn fill" data-go="home#book">${u("bookCall")}</a><a class="btn" data-go="home#calendar">${u("find")}</a></div>`;
-  const book = `<div id="book"><h2>${t(ms.title)}</h2>${ms.text.map(p => `<p>${t(p)}</p>`).join("")}
-    ${isP() && !open.booking ? `<button class="btn fill" data-open="booking">${u("bookCall")}</button>` : booking}
-    <div class="acts"><a class="btn" href="tel:${SITE.contact.phone}">Call ${SITE.contact.phone}</a></div></div>`;
-  const intro = S(C(5, 8, 4, introText) + C(7, 8, 4, book), "help-top");
+  /* the booking calendar (Acuity) as a placeholder shape: no dates or times are drawn, the real widget supplies them */
+  const slots = `<div class="bk-days">${Array.from({length: 7}, () => "<span></span>").join("")}</div><div class="bk-slots">${Array.from({length: 6}, () => "<span></span>").join("")}</div>`;
+  const booking = `<div class="booking" role="img" aria-label="Booking calendar from Acuity Scheduling">${slots}</div>`;
+  const introText = `<h1>${t(SITE.tagline)}</h1><p class="lead">${first(SITE.about.why[0])} ${t(SITE.promise).split(/(?<=\.)\s+/).slice(-1)[0]}</p>
+    ${isP() ? `<div class="acts"><button class="btn fill" data-open="booking">${u("bookCall")}</button></div>` : ""}
+    <p class="more"><a data-go="home#calendar">${u("find")}</a></p>`;
+  const book = `<div id="book" class="bookcard"><h2 class="h-card">${u("bookCall")}</h2><p class="mut">${sentences(ms.text[0])[2] || ""}</p>${booking}
+    <p class="note">${u("orCall")} <a href="tel:${SITE.contact.phone}">${SITE.contact.phone}</a></p></div>`;
+  const intro = S(C(5, 8, 4, introText, "mid") + (isP() && !open.booking ? "" : C(7, 8, 4, book)), "help-top", "hero");
   const kinds = [["talk", "Talk one-on-one", 1], ...SITE.categories.map(c => [c.id, t(c.name), counts(c.id)])];
   const help = S(H(u("help")) + kinds.map(k => C(3, 4, 4, k[0] === "talk"
-      ? `<button class="kind" data-go="home#book"><b>${k[1]}</b><span>${u("bookCall")}</span></button>`
+      ? `<button class="kind" data-go="home#book"><b>${k[1]}</b><span>${t(SITE.about.programs[0].sub)}</span></button>`
       : `<button class="kind ${filt.cat === k[0] ? "on" : ""}" data-f="cat:${k[0]}"><b>${k[1]}</b><span>${k[2]} ${k[2] === 1 && lang === "en" ? "group" : u("n")}</span></button>`)).join(""), "help");
-  const cal = S(H(u("groups"), Calendar()) + C(12, 8, 4, `<h3>Groups</h3>${GroupRows()}`), "calendar");
-  const about = S(C(8, 8, 4, `<h2>${u("about")}</h2><p>${t(SITE.about.who[0])}</p><button class="btn" data-go="about">More about us</button>`) + C(4, 8, 4, `<p class="motto">${t(SITE.volunteer.motto)}</p>`, "end"));
-  return intro + help + cal + BeforeJoin() + about + Bands();
+  const about = S(C(7, 8, 4, `<h2>${u("about")}</h2><p>${t(SITE.about.who[0])}</p><p class="more"><a data-go="about">More about us</a></p>`));
+  const b = SITE.beforeJoin;
+  const join = `<div class="join"><h3>${u("before")}</h3><h4>${u("expect")}</h4>${ul(tl(b.expect))}<h4>${u("notGroup")}</h4>${ul(tl(b.not))}<p>${t(b.individual)}</p><a class="btn" data-go="home#book">${u("consult")}</a></div>`;
+  const joinCell = isP() ? C(12, 8, 4, `<details class="join"><summary><h3>${u("before")}</h3></summary>${join.replace(/^<div class="join"><h3>[^<]*<\/h3>/, "").replace(/<\/div>$/, "")}</details>`) : C(4, 8, 4, join);
+  const table = C(8, 8, 4, GroupRows());
+  const cal = S(H(u("groups"), Calendar()) + (isD() ? table + joinCell : joinCell + table), "calendar");
+  return intro + help + about + cal + Bands();
 }
 function BeforeJoin() {
   const b = SITE.beforeJoin;
-  const cells = C(4, 4, 4, `<h4>${u("expect")}</h4>${ul(tl(b.expect))}`) + C(4, 4, 4, `<h4>${u("notGroup")}</h4>${ul(tl(b.not))}`)
-    + C(4, 8, 4, `<h4>${u("individual")}</h4><p>${t(b.individual)}</p><button class="btn" data-go="home#book">${u("consult")}</button>`);
+  const cells = C(6, 8, 4, `<h4>${u("expect")}</h4>${ul(tl(b.expect))}<h4>${u("notGroup")}</h4>${ul(tl(b.not))}`)
+    + C(6, 8, 4, `<h4>${u("individual")}</h4><p>${t(b.individual)}</p><button class="btn" data-go="home#book">${u("consult")}</button>`);
   return isP() ? S(C(12, 8, 4, `<details><summary><h2>${u("before")}</h2></summary><div class="g">${cells}</div></details>`)) : S(H(u("before")) + cells);
 }
 function Bands() {
