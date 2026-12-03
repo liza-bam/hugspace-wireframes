@@ -50,7 +50,7 @@ const personBtn = (pop, name, sub) => `<button class="person" data-pop="${pop}">
 
 /* ---------- parts on every page ---------- */
 function TopBar() {
-  return `<div class="topbar"><div class="wrap bar"><span>${first(SITE.promise)}</span><span>Emergency: <a href="tel:911">911</a></span></div></div>`;
+  return `<div class="topbar"><div class="wrap bar"><span class="facts3"><span>${u("free")}</span><span>${u("remote")}</span><span>${u("region")}</span></span><span>Emergency: <a href="tel:911">911</a></span></div></div>`;
 }
 function Header() {
   const nav = [[u("help"), "home#help"], [u("groups"), "home#calendar"], [u("whoWe"), "about"], [u("volunteer"), "volunteer"]];

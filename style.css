@@ -98,3 +98,4 @@ details summary{list-style-position:outside}
 .phone .two,.phone .side,.phone .bands.two{grid-template-columns:1fr}.tablet .side{grid-template-columns:1fr}
 .phone .sec{padding:24px 0}.phone h1{font-size:25px}.phone .hdr .bar{gap:8px}.phone .logo{font-size:16px}.phone .hdr .btn{padding:7px 9px}.phone .hdr .ph.sq{display:none}
 .site .progs{list-style:none;padding:0;margin:16px 0;border-top:1px solid #c9cdd0}.progs li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid #c9cdd0}
+.facts3{display:inline-flex;flex-wrap:wrap;gap:4px 16px}
