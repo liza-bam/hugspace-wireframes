@@ -83,12 +83,10 @@ function Filters() {
   return `<span class="fbar">${opt("cat", [["all", "Any need"], ...SITE.categories.map(c => [c.id, t(c.name)])])}${opt("lang", [["all", "Any language"], ["uk", "Українська"], ["en", "English"]])}${opt("day", [["all", "Any day"], ["2", u("wd")[2]], ["6", u("wd")[6]]])}</span>`;
 }
 function GroupRows() {
-  const gs = groupsShown();
-  const act = g => g.status === "open" ? `<button class="btn fill" data-pop="register:${g.id}">${u("register")}</button>` : `<button class="btn fill" data-pop="wait:${g.id}">${u("waitlist")}</button>`;
-  if (isP()) return `<div class="grows">${gs.map(g => `<div class="grow"><h3><a data-go="group:${g.id}">${esc(t(g.name))}</a></h3><p class="mut">${gLine(g)}</p>
-    ${DL([[u("nextDate"), nextOf(g)], [u("price"), gPrice(g)]])}${act(g)}</div>`).join("")}</div>`;
-  return `<table class="gtable"><thead><tr><th>Group</th><th>${u("nextDate")}</th><th>${u("price")}</th>${isT() ? "" : `<th>${u("lang")}</th>`}</tr></thead><tbody>
-    ${gs.map(g => `<tr><td><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a><span class="mut">${gLine(g)}</span><div>${act(g)}</div></td><td>${nextOf(g)}</td><td>${gPrice(g)}</td>${isT() ? "" : `<td>${gLang(g).map(langName).join(", ")}</td>`}</tr>`).join("")}</tbody></table>`;
+  /* one list for every width: name and action on one line, then what it is, then the facts; nothing is drawn for a fact the site doesn't give */
+  const act = g => g.status === "open" ? `<button class="btn fill" data-pop="register:${g.id}">${u("register")}</button>` : `<button class="btn" data-pop="wait:${g.id}">${u("waitlist")}</button>`;
+  return `<ul class="grows">${groupsShown().map(g => `<li class="grow"><h3><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a></h3><div class="gact">${act(g)}</div>
+    <p class="mut">${gLine(g)}</p>${DL([[u("nextDate"), g.status === "open" ? nextOf(g) : ""], [u("price"), gPrice(g)]], "gfacts")}</li>`).join("")}</ul>`;
 }
 function CalControls(withFilters) {
   return `<div class="calctl"><button class="btn" data-cal="today">Today</button><button class="btn" data-cal="prev">Previous</button><span class="mo">${u("month")[month + 1]} ${year}</span><button class="btn" data-cal="next">Next</button>
@@ -143,7 +141,7 @@ function Home() {
   const join = `<div class="join"><h3>${u("before")}</h3><h4>${u("expect")}</h4>${ul(tl(b.expect))}<h4>${u("notGroup")}</h4>${ul(tl(b.not))}<p>${t(b.individual)}</p><a class="btn" data-go="home#book">${u("consult")}</a></div>`;
   const joinCell = isP() ? C(12, 8, 4, `<details class="join"><summary><h3>${u("before")}</h3></summary>${join.replace(/^<div class="join"><h3>[^<]*<\/h3>/, "").replace(/<\/div>$/, "")}</details>`) : C(4, 8, 4, join);
   const table = C(8, 8, 4, GroupRows());
-  const cal = S(H(u("groups"), Calendar()) + (isD() ? table + joinCell : joinCell + table), "calendar");
+  const cal = S(H(u("groups"), Calendar()) + (isP() ? joinCell + table : table + joinCell), "calendar");
   return intro + help + about + cal + Bands();
 }
 function BeforeJoin() {
