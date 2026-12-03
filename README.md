@@ -1,5 +1,7 @@
 # Hugspace wireframes
 
+Live: https://liza-bam.github.io/hugspace-wireframes/ (GitHub Pages, deploys on every push to main)
+
 Low-fidelity wireframes for the hugspace.org redesign: Home, Group page, Who we are, Volunteer and Donate, at four breakpoints (phone 390, tablet 834, small display 1200, desktop 1440).
 
 - `index.html`: the page
@@ -7,4 +9,4 @@ Low-fidelity wireframes for the hugspace.org redesign: Home, Group page, Who we 
 - `data.js`: the site's text in English and Ukrainian
 - `app.js`: pages, pop-ups and the preview bar
 
-Open `index.html` in a browser.
+Open the live link above, or `index.html` in a browser.
