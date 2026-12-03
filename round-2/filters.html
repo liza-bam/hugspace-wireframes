@@ -18,10 +18,23 @@
       <h2 id="sf-h" class="t4">Filter groups</h2>
       <a class="ibtn" href="index.html#groups" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
     </div>
-    <fieldset class="fld"><legend>Type</legend><div class="chips"><button type="button" class="chip" aria-pressed="true">All <span class="n">4</span></button><button type="button" class="chip" aria-pressed="false">Emotional support <span class="n">1</span></button><button type="button" class="chip" aria-pressed="false">Coaching <span class="n">1</span></button><button type="button" class="chip" aria-pressed="false">Career <span class="n">2</span></button></div></fieldset>
-    <fieldset class="fld"><legend>Language</legend><div class="chips"><button type="button" class="chip" aria-pressed="true">Any</button><button type="button" class="chip" aria-pressed="false" lang="uk">Українська <span class="n">1</span></button><button type="button" class="chip" aria-pressed="false">English <span class="n">1</span></button></div></fieldset>
-    <fieldset class="fld"><legend>Day</legend><div class="chips"><button type="button" class="chip" aria-pressed="false">Tuesday <span class="n">1</span></button><button type="button" class="chip" aria-pressed="false">Saturday <span class="n">1</span></button></div></fieldset>
-    <fieldset class="fld"><legend>Status</legend><div class="chips"><button type="button" class="chip" aria-pressed="false">Open now <span class="n">2</span></button><button type="button" class="chip" aria-pressed="false">Waitlist <span class="n">2</span></button></div></fieldset>
+    <fieldset class="hs-options"><legend>Type</legend>
+      <label class="hs-option"><input type="checkbox" name="type" value="support">Emotional support<span class="hs-filter-n">1</span></label>
+      <label class="hs-option"><input type="checkbox" name="type" value="coaching">Coaching<span class="hs-filter-n">1</span></label>
+      <label class="hs-option"><input type="checkbox" name="type" value="career">Career<span class="hs-filter-n">2</span></label>
+    </fieldset>
+    <fieldset class="hs-options"><legend>Language</legend>
+      <label class="hs-option" lang="uk"><input type="checkbox" name="lang" value="uk">Українська<span class="hs-filter-n">1</span></label>
+      <label class="hs-option"><input type="checkbox" name="lang" value="en">English<span class="hs-filter-n">1</span></label>
+    </fieldset>
+    <fieldset class="hs-options"><legend>Day</legend>
+      <label class="hs-option"><input type="checkbox" name="day" value="tue">Tuesday<span class="hs-filter-n">1</span></label>
+      <label class="hs-option"><input type="checkbox" name="day" value="sat">Saturday<span class="hs-filter-n">1</span></label>
+    </fieldset>
+    <fieldset class="hs-options"><legend>Status</legend>
+      <label class="hs-option"><input type="checkbox" name="status" value="open">Open now<span class="hs-filter-n">2</span></label>
+      <label class="hs-option"><input type="checkbox" name="status" value="waitlist">Waitlist<span class="hs-filter-n">2</span></label>
+    </fieldset>
     <div class="sheet-foot">
       <button type="button" class="hs-btn btn-line btn-s">Clear all</button>
       <a class="hs-btn hs-btn-dark btn-s" href="index.html#groups">Show 4 groups</a>
