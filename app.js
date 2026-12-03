@@ -3,6 +3,7 @@ let lang = "en", dev = "desktop", page = "home", gid = "safespace", calView = "m
 let filt = {cat: "all", lang: "all", day: "all"}, give = "monthly", gave = false, applied = false, role = null, pop = null, open = {};
 const u = k => (UI[lang] || UI.en)[k] ?? UI.en[k];
 const t = x => x == null ? "" : typeof x === "string" ? x : (x[lang] ?? x.en ?? "");
+const first = x => t(x).split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ])/)[0];
 const tl = x => x == null ? [] : Array.isArray(x) ? x : (x[lang] ?? x.en ?? []);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const tc = s => s;
@@ -49,7 +50,7 @@ const personBtn = (pop, name, sub) => `<button class="person" data-pop="${pop}">
 
 /* ---------- parts on every page ---------- */
 function TopBar() {
-  return `<div class="topbar"><div class="wrap bar"><span>${t(SITE.promise).split(". ")[0]}.</span><span>Emergency: <a href="tel:911">911</a></span></div></div>`;
+  return `<div class="topbar"><div class="wrap bar"><span>${first(SITE.promise)}</span><span>Emergency: <a href="tel:911">911</a></span></div></div>`;
 }
 function Header() {
   const nav = [[u("help"), "home#help"], [u("groups"), "home#calendar"], [u("whoWe"), "about"], [u("volunteer"), "volunteer"]];
@@ -65,10 +66,9 @@ function BottomBar() {
 function Footer() {
   const c = SITE.contact;
   return `<footer class="ftr"><div class="wrap g">
-    ${C(3, 4, 4, `<h4>${u("contact")}</h4><p><a href="mailto:${c.email}">${c.email}</a><br><a href="tel:${c.phone}">${c.phone}</a></p><p>${c.legal}, ${c.address}</p><p>${t(SITE.emergency)}</p>`)}
-    ${C(3, 4, 4, `<h4>Follow us</h4><p>${SITE.socials.map(s => `<a>${s.label}</a>`).join("<br>")}</p>`)}
-    ${C(3, 4, 4, `<h4>${u("partners")}</h4><p>${partners().map(p => `<a>${p}</a>`).join("<br>")}</p>`)}
-    ${C(3, 4, 4, `<h4>${u("news")}</h4>${SignUp("news")}`)}
+    ${C(4, 4, 4, `<h4>${u("contact")}</h4><p><a href="mailto:${c.email}">${c.email}</a><br><a href="tel:${c.phone}">${c.phone}</a></p><p>${c.legal}, ${c.address}</p><p>${t(SITE.emergency)}</p>`)}
+    ${C(4, 4, 4, `<h4>${u("partners")}</h4><p>${partners().map(p => `<a>${p}</a>`).join("<br>")}</p>`)}
+    ${C(4, 8, 4, `<h4>Follow us</h4><p>${SITE.socials.map(s => `<a>${s.label}</a>`).join("&emsp;")}</p><h4>${u("news")}</h4>${SignUp("news")}`)}
     ${C(12, 8, 4, `<a>${u("privacy")}</a>&emsp;<a>${u("terms")}</a>`, "legal")}</div></footer>`;
 }
 function SignUp(kind, g) {
@@ -128,10 +128,14 @@ function Calendar(onlyG) {
 /* ---------- pages ---------- */
 function Home() {
   const ms = SITE.mainService, counts = c => SITE.groups.filter(g => g.category === c).length;
-  const booking = `<div class="embed" id="book"><b>Book a free one-on-one call</b><span>Booking calendar (Acuity): pick a day and time</span><span class="note">Asks for name, email and phone</span></div>`;
-  const introText = `<h1>${t(ms.title)}</h1><p class="lead">${t(SITE.promise)}</p>${ms.text.map(p => `<p>${t(p)}</p>`).join("")}
-    <div class="acts">${isP() ? `<button class="btn fill" data-open="booking">${u("bookCall")}</button>` : ""}<a class="btn" href="tel:${SITE.contact.phone}">Call ${SITE.contact.phone}</a></div>`;
-  const intro = S(C(5, 8, 4, introText) + (isP() && !open.booking ? "" : C(7, 8, 4, booking, "fill")), "help-top");
+  const booking = `<div class="embed"><b>Book a free one-on-one call</b><span>Booking calendar (Acuity): pick a day and time</span><span class="note">Asks for name, email and phone</span></div>`;
+  const introText = `<h1>${first(SITE.about.why[0])}</h1><p class="lead">${t(SITE.promise)}</p>
+    <ul class="progs">${SITE.about.programs.map(p => `<li><b>${t(p.name)}</b><span class="mut">${t(p.sub)}${p.status === "soon" ? ", coming soon" : ""}</span></li>`).join("")}</ul>
+    <div class="acts"><a class="btn fill" data-go="home#book">${u("bookCall")}</a><a class="btn" data-go="home#calendar">${u("find")}</a></div>`;
+  const book = `<div id="book"><h2>${t(ms.title)}</h2>${ms.text.map(p => `<p>${t(p)}</p>`).join("")}
+    ${isP() && !open.booking ? `<button class="btn fill" data-open="booking">${u("bookCall")}</button>` : booking}
+    <div class="acts"><a class="btn" href="tel:${SITE.contact.phone}">Call ${SITE.contact.phone}</a></div></div>`;
+  const intro = S(C(5, 8, 4, introText) + C(7, 8, 4, book), "help-top");
   const kinds = [["talk", "Talk one-on-one", 1], ...SITE.categories.map(c => [c.id, t(c.name), counts(c.id)])];
   const help = S(H(u("help")) + kinds.map(k => C(3, 4, 4, k[0] === "talk"
       ? `<button class="kind" data-go="home#book"><b>${k[1]}</b><span>${u("bookCall")}</span></button>`
