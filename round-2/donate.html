@@ -19,7 +19,7 @@
 </div>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Hugspace</a>
+    <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="52" height="52"></a>
     <nav class="nav hide-t hide-p" aria-label="Main">
       <a href="index.html#help">Get help</a>
       <a href="index.html#groups">Groups</a>
@@ -28,12 +28,16 @@
       <a href="partners.html">Partners</a>
     </nav>
     <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="#" lang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="#" lang="uk" aria-current="false" aria-label="Українська">УКР</a>
-      <a href="#" lang="ru" aria-current="false" aria-label="Русский">РУС</a>
-    </div>
-    <a class="hdr-link hide-p" href="donate.html" aria-current="page">Donate</a>
+    <details class="hs-lang">
+      <summary aria-label="Language: English"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>EN</summary>
+      <ul class="hs-lang-panel">
+        <li><a href="#" lang="en" aria-current="true"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>English</a></li>
+        <li><a href="#" lang="uk"><span class="hs-flag hs-flag-ua" aria-hidden="true"></span>Українська</a></li>
+        <li><a href="#" lang="ru"><span class="hs-flag hs-flag-ru" aria-hidden="true"></span>Русский</a></li>
+        <li><a href="#" lang="es"><span class="hs-flag hs-flag-mx" aria-hidden="true"></span>Español</a></li>
+      </ul>
+    </details>
+    <a class="hs-btn btn-s hide-p" href="donate.html" aria-current="page">Donate</a>
     <a class="hs-btn hs-btn-dark btn-s hide-p" href="index.html#book">Get support</a>
     <a class="ibtn hide-d" href="menu.html" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
   </div>
@@ -41,10 +45,10 @@
 
 <main>
 
-<section class="sec-top bg-peach" id="give" aria-labelledby="d-h">
+<section class="sec-top bg-pale" id="give" aria-labelledby="d-h">
 <div class="wrap g">
   <div class="d-7 stack-l">
-    <p class="eyebrow muted">Donate</p>
+    <p class="hs-eyebrow muted">Donate</p>
     <h1 id="d-h" class="t1">Help us support someone in need</h1>
     <p class="lead measure">Help immigrants, refugees, and underserved communities find guidance and emotional support as they rebuild their lives in the U.S.</p>
   </div>
@@ -81,7 +85,7 @@
           <div class="fld"><label for="d-email">Email for your receipt</label><input id="d-email" class="inp" type="email" autocomplete="email"></div>
         </div>
         <button type="submit" class="hs-btn hs-btn-dark btn-block">Donate [$50] monthly</button>
-        <button type="button" class="hs-btn btn-line btn-block">Pay with PayPal</button>
+        <button type="button" class="hs-btn hs-btn-outline btn-block">Pay with PayPal</button>
       </div>
       <p class="hint">Hugspace by Ukraine Liberty Fund, 501(c)(3) · EIN <span class="tbc">[EIN]</span>. You get a receipt by email. Cancel a monthly gift any time: <span class="tbc">[how]</span>.</p>
     </form>
@@ -137,7 +141,7 @@
   <div class="wrap">
     <div class="g">
       <div class="d-4 stack">
-        <a class="logo" href="index.html">Hugspace</a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="88" height="88"></a>
         <p class="t5">Where you are seen, heard, valued</p>
         <p class="muted">All of our services are free, remote, and available to people in the U.S. and Canada. We speak Ukrainian, Russian, and English.</p>
         <p class="row"><a class="lnk" href="https://www.instagram.com/hugspace.us/">Instagram</a><a class="lnk" href="https://www.linkedin.com/company/hugspace/">LinkedIn</a></p>
@@ -194,7 +198,7 @@
 </footer>
 
 <div class="bbar">
-  <a class="hs-btn btn-line btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
+  <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
   <a class="hs-btn hs-btn-dark btn-s" href="#give">Donate monthly</a>
 </div>
 

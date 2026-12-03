@@ -19,7 +19,7 @@
 </div>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Hugspace</a>
+    <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="52" height="52"></a>
     <nav class="nav hide-t hide-p" aria-label="Main">
       <a href="index.html#help">Get help</a>
       <a href="index.html#groups" aria-current="page">Groups</a>
@@ -28,12 +28,16 @@
       <a href="partners.html">Partners</a>
     </nav>
     <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="#" lang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="#" lang="uk" aria-current="false" aria-label="Українська">УКР</a>
-      <a href="#" lang="ru" aria-current="false" aria-label="Русский">РУС</a>
-    </div>
-    <a class="hdr-link hide-p" href="donate.html">Donate</a>
+    <details class="hs-lang">
+      <summary aria-label="Language: English"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>EN</summary>
+      <ul class="hs-lang-panel">
+        <li><a href="#" lang="en" aria-current="true"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>English</a></li>
+        <li><a href="#" lang="uk"><span class="hs-flag hs-flag-ua" aria-hidden="true"></span>Українська</a></li>
+        <li><a href="#" lang="ru"><span class="hs-flag hs-flag-ru" aria-hidden="true"></span>Русский</a></li>
+        <li><a href="#" lang="es"><span class="hs-flag hs-flag-mx" aria-hidden="true"></span>Español</a></li>
+      </ul>
+    </details>
+    <a class="hs-btn btn-s hide-p" href="donate.html">Donate</a>
     <a class="hs-btn hs-btn-dark btn-s hide-p" href="index.html#book">Get support</a>
     <a class="ibtn hide-d" href="menu.html" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
   </div>
@@ -41,12 +45,12 @@
 
 <main>
 
-<section class="sec-top bg-peach" aria-labelledby="g-h">
+<section class="sec-top bg-pale" aria-labelledby="g-h">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a class="lnk" href="index.html">Home</a><span aria-hidden="true">/</span><a class="lnk" href="index.html#groups">Groups and calendar</a><span aria-hidden="true">/</span><span aria-current="page">Safespace</span></nav>
   <div class="g">
     <div class="d-7 stack-l">
-      <ul class="tags"><li class="hs-tag hs-tag-apricot">Registration open</li><li class="hs-tag tag-line">Emotional support</li><li class="hs-tag tag-line">In Ukrainian</li><li class="hs-tag tag-line">Online</li></ul>
+      <p class="hs-eyebrow">Emotional support <span class="hs-eyebrow-sep" aria-hidden="true">|</span> In Ukrainian <span class="hs-eyebrow-sep" aria-hidden="true">|</span> Online <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Registration open</span></p>
       <h1 id="g-h" class="t2">Safespace. Ukrainian Support Groups</h1>
       <p class="lead measure">Adjusting to a new life can be exhausting. Safespace is a place you can come back to for support, understanding, and a sense of connection — in free open sessions or small practice groups.</p>
       <p class="read measure muted">Our goal is simple: every Ukrainian should know there's a place where they are seen, heard, and valued.</p>
@@ -55,7 +59,7 @@
     <aside class="d-5 factbox" aria-labelledby="fb-h">
       <div class="factbox-in">
         <div class="stack-s fb-wide">
-          <p id="fb-h" class="eyebrow muted">Next session</p>
+          <p id="fb-h" class="hs-eyebrow muted">Next session</p>
           <p class="t3 b">Tue, Dec 8 · 6:00 PM PT</p>
           <p class="muted">9:00 PM ET · 90 min · online <span class="tbc">[Zoom?]</span></p>
         </div>
@@ -100,7 +104,7 @@
 </div>
 </section>
 
-<section class="sec bg-peach" aria-label="Monthly themes">
+<section class="sec bg-pale" aria-label="Monthly themes">
 <div class="wrap">
   <details class="fold-p fold-line">
     <summary><h2 class="t2">Monthly themes</h2><span class="fold-ico" aria-hidden="true"></span></summary>
@@ -108,18 +112,18 @@
       <div>
         <div class="sh-row"><div class="stack-s"><h3 class="t4">Open support groups · Free</h3><p class="muted">Each month begins with a free open session.</p></div></div>
         <div class="g eq">
-          <div class="tile d-3 t-4"><p class="eyebrow">September</p><h4 class="t5">Values &amp; Direction</h4><p class="q">What matters now? Where do I go from here?</p><p class="muted">Find what matters to you right now and the values that can guide your next steps.</p></div>
-          <div class="tile d-3 t-4"><p class="eyebrow">October</p><h4 class="t5">Body &amp; Emotions</h4><p class="q">What are my emotions telling me?</p><p class="muted">Understand what your emotions may be signaling and begin recognizing what you need.</p></div>
-          <div class="tile d-3 t-4"><p class="eyebrow">November</p><h4 class="t5">Thoughts</h4><p class="q">When thoughts start to feel like facts.</p><p class="muted">Notice automatic thoughts and begin separating what you think from what is actually happening.</p></div>
-          <div class="tile d-3 t-4 now"><p class="eyebrow">December · this month</p><h4 class="t5">Boundaries &amp; Support</h4><p class="q">Where are my boundaries?</p><p class="muted">Notice your own signals and needs and explore what healthy boundaries can look like in everyday life.</p></div>
+          <div class="tile d-3 t-4"><p class="hs-eyebrow">September</p><h4 class="t5">Values &amp; Direction</h4><p class="q">What matters now? Where do I go from here?</p><p class="muted">Find what matters to you right now and the values that can guide your next steps.</p></div>
+          <div class="tile d-3 t-4"><p class="hs-eyebrow">October</p><h4 class="t5">Body &amp; Emotions</h4><p class="q">What are my emotions telling me?</p><p class="muted">Understand what your emotions may be signaling and begin recognizing what you need.</p></div>
+          <div class="tile d-3 t-4"><p class="hs-eyebrow">November</p><h4 class="t5">Thoughts</h4><p class="q">When thoughts start to feel like facts.</p><p class="muted">Notice automatic thoughts and begin separating what you think from what is actually happening.</p></div>
+          <div class="tile d-3 t-4 now"><p class="hs-eyebrow">December · this month</p><h4 class="t5">Boundaries &amp; Support</h4><p class="q">Where are my boundaries?</p><p class="muted">Notice your own signals and needs and explore what healthy boundaries can look like in everyday life.</p></div>
         </div>
       </div>
       <div>
         <div class="sh-row"><div class="stack-s"><h3 class="t4">Practice groups · $30 for 3 weeks</h3><p class="muted">Three sessions. One group. Lots of practice.</p></div></div>
         <div class="g eq">
-          <div class="tile d-4 t-4"><p class="eyebrow">October</p><h4 class="t5">Body &amp; Emotions</h4><p class="q">Notice. Regulate. Reconnect.</p><p class="muted">Practice grounding, breathing, and body awareness. Build your own everyday anti-stress toolkit for difficult emotions.</p></div>
-          <div class="tile d-4 t-4"><p class="eyebrow">November</p><h4 class="t5">Thoughts</h4><p class="q">Catch the thought. Question the pattern.</p><p class="muted">Practice recognizing thinking traps and responding differently. Build practical tools for managing overthinking and your inner critic.</p></div>
-          <div class="tile d-4 t-4 now"><p class="eyebrow">December · this month</p><h4 class="t5">Boundaries &amp; Support</h4><p class="q">Notice your needs. Hold your boundaries.</p><p class="muted">Practice expressing your needs and saying no. Build a personal support toolkit you can return to.</p></div>
+          <div class="tile d-4 t-4"><p class="hs-eyebrow">October</p><h4 class="t5">Body &amp; Emotions</h4><p class="q">Notice. Regulate. Reconnect.</p><p class="muted">Practice grounding, breathing, and body awareness. Build your own everyday anti-stress toolkit for difficult emotions.</p></div>
+          <div class="tile d-4 t-4"><p class="hs-eyebrow">November</p><h4 class="t5">Thoughts</h4><p class="q">Catch the thought. Question the pattern.</p><p class="muted">Practice recognizing thinking traps and responding differently. Build practical tools for managing overthinking and your inner critic.</p></div>
+          <div class="tile d-4 t-4 now"><p class="hs-eyebrow">December · this month</p><h4 class="t5">Boundaries &amp; Support</h4><p class="q">Notice your needs. Hold your boundaries.</p><p class="muted">Practice expressing your needs and saying no. Build a personal support toolkit you can return to.</p></div>
         </div>
       </div>
     </div>
@@ -137,7 +141,7 @@
         <div class="stack measure">
           <div class="stack-s"><h3 class="t4">Valentyna Petrenko</h3><p class="muted">Psychologist-coach</p></div>
           <p class="read">A psychologist with over seven years of experience supporting individuals through trauma, emotional challenges, addictions, and self-esteem issues. She uses evidence-based approaches, including Schema Therapy, EMDR, and Emotionally Focused Therapy (EFT).</p>
-          <p class="hs-tag hs-tag-leaf">International Humanitarian Award 2026, American Psychological Association</p>
+          <ul class="hs-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>International Humanitarian Award 2026, American Psychological Association</li></ul>
           <a class="lnk self-start" href="valentyna-petrenko.html">More about Valentyna</a>
         </div>
       </div>
@@ -146,7 +150,7 @@
 </div>
 </section>
 
-<section class="sec bg-peach" aria-label="Upcoming sessions">
+<section class="sec bg-pale" aria-label="Upcoming sessions">
 <div class="wrap">
   <details class="fold-p fold-line">
     <summary><h2 class="t2">Upcoming sessions</h2><span class="fold-ico" aria-hidden="true"></span></summary>
@@ -227,7 +231,7 @@
       <div class="g eq">
         <div class="d-4 t-4 card-line stack"><h3 class="t5">What to expect</h3><ul class="ticks yes"><li>Connection</li><li>Community</li><li>Guidance</li><li>Shared learning</li></ul></div>
         <div class="d-4 t-4 card-line stack"><h3 class="t5">What groups are not</h3><ul class="ticks no"><li>Individual therapy</li><li>Crisis support</li><li>Clinical diagnosis</li><li>Specialized mental health treatment</li></ul></div>
-        <div class="d-4 card-leaf stack"><h3 class="t5">Need individual support?</h3><p>If you're experiencing significant emotional distress, a support group may not be the right level of support. Book a free consultation and we’ll help connect you with the right resources.</p><a class="hs-btn hs-btn-dark btn-s self-start" href="index.html#book">Book a free consultation</a></div>
+        <div class="d-4 card-light stack"><h3 class="t5">Need individual support?</h3><p>If you're experiencing significant emotional distress, a support group may not be the right level of support. Book a free consultation and we’ll help connect you with the right resources.</p><a class="hs-btn hs-btn-dark btn-s self-start" href="index.html#book">Book a free consultation</a></div>
       </div>
     </div>
   </details>
@@ -251,7 +255,7 @@
   <div class="wrap">
     <div class="g">
       <div class="d-4 stack">
-        <a class="logo" href="index.html">Hugspace</a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="88" height="88"></a>
         <p class="t5">Where you are seen, heard, valued</p>
         <p class="muted">All of our services are free, remote, and available to people in the U.S. and Canada. We speak Ukrainian, Russian, and English.</p>
         <p class="row"><a class="lnk" href="https://www.instagram.com/hugspace.us/">Instagram</a><a class="lnk" href="https://www.linkedin.com/company/hugspace/">LinkedIn</a></p>
@@ -308,7 +312,7 @@
 </footer>
 
 <div class="bbar">
-  <a class="hs-btn btn-line btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
+  <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
   <a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a>
 </div>
 

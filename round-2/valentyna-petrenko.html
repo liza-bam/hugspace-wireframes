@@ -19,7 +19,7 @@
 </div>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Hugspace</a>
+    <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="52" height="52"></a>
     <nav class="nav hide-t hide-p" aria-label="Main">
       <a href="index.html#help">Get help</a>
       <a href="index.html#groups" aria-current="page">Groups</a>
@@ -28,12 +28,16 @@
       <a href="partners.html">Partners</a>
     </nav>
     <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="#" lang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="#" lang="uk" aria-current="false" aria-label="Українська">УКР</a>
-      <a href="#" lang="ru" aria-current="false" aria-label="Русский">РУС</a>
-    </div>
-    <a class="hdr-link hide-p" href="donate.html">Donate</a>
+    <details class="hs-lang">
+      <summary aria-label="Language: English"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>EN</summary>
+      <ul class="hs-lang-panel">
+        <li><a href="#" lang="en" aria-current="true"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>English</a></li>
+        <li><a href="#" lang="uk"><span class="hs-flag hs-flag-ua" aria-hidden="true"></span>Українська</a></li>
+        <li><a href="#" lang="ru"><span class="hs-flag hs-flag-ru" aria-hidden="true"></span>Русский</a></li>
+        <li><a href="#" lang="es"><span class="hs-flag hs-flag-mx" aria-hidden="true"></span>Español</a></li>
+      </ul>
+    </details>
+    <a class="hs-btn btn-s hide-p" href="donate.html">Donate</a>
     <a class="hs-btn hs-btn-dark btn-s hide-p" href="index.html#book">Get support</a>
     <a class="ibtn hide-d" href="menu.html" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
   </div>
@@ -41,14 +45,14 @@
 
 <main>
 
-<section class="sec-top bg-peach" aria-labelledby="l-h">
+<section class="sec-top bg-pale" aria-labelledby="l-h">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a class="lnk" href="index.html">Home</a><span aria-hidden="true">/</span><a class="lnk" href="index.html#groups">Groups and calendar</a><span aria-hidden="true">/</span><a class="lnk" href="safespace.html">Safespace</a><span aria-hidden="true">/</span><span aria-current="page">Valentyna Petrenko</span></nav>
   <div class="g">
     <div class="d-4 t-3"><div class="lphoto" role="img" aria-label="Photo of Valentyna Petrenko, to come"></div></div>
     <div class="d-8 t-5 stack-l">
       <div class="stack-s">
-        <p class="eyebrow muted">Group leader</p>
+        <p class="hs-eyebrow muted">Group leader</p>
         <h1 id="l-h" class="t1">Valentyna Petrenko</h1>
         <p class="lead">Psychologist-coach</p>
       </div>
@@ -58,7 +62,7 @@
         <dt>Approaches</dt><dd>Schema Therapy, EMDR, Emotionally Focused Therapy (EFT)</dd>
         <dt>Languages</dt><dd>Ukrainian <span class="tbc">[others to confirm]</span></dd>
       </dl>
-      <p class="hs-tag hs-tag-leaf">International Humanitarian Award 2026, American Psychological Association (APA)</p>
+      <ul class="hs-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>International Humanitarian Award 2026, American Psychological Association (APA)</li></ul>
     </div>
   </div>
 </div>
@@ -74,13 +78,13 @@
 </div>
 </section>
 
-<section class="sec bg-peach" aria-labelledby="leads-h">
+<section class="sec bg-pale" aria-labelledby="leads-h">
 <div class="wrap">
   <h2 id="leads-h" class="t3" style="margin-bottom: 24px">Group Valentyna leads</h2>
   <article class="gcard" aria-labelledby="lg-1">
     <div class="gcard-in">
       <div class="stack">
-        <ul class="tags"><li class="hs-tag hs-tag-apricot">Registration open</li><li class="hs-tag">Emotional support</li></ul>
+        <p class="hs-eyebrow">Emotional support <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Registration open</span></p>
         <h3 id="lg-1" class="t4"><a href="safespace.html">Safespace. Ukrainian Support Groups</a></h3>
         <p class="muted">A weekly online support group for Ukrainians building a new life in the U.S. Each month has one theme; the first session each month is free.</p>
       </div>
@@ -91,7 +95,7 @@
           <dt>Cost</dt><dd>Practice group $30 for 3 weeks</dd>
           <dt>Size</dt><dd>Up to 12 · <span class="tbc">[N] spots left</span></dd>
         </dl>
-        <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a><a class="lnk" href="safespace.html">Group details</a></div>
+        <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a><a class="hs-btn hs-btn-outline btn-s" href="safespace.html">Group details</a></div>
       </div>
     </div>
   </article>
@@ -105,7 +109,7 @@
   <div class="wrap">
     <div class="g">
       <div class="d-4 stack">
-        <a class="logo" href="index.html">Hugspace</a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="88" height="88"></a>
         <p class="t5">Where you are seen, heard, valued</p>
         <p class="muted">All of our services are free, remote, and available to people in the U.S. and Canada. We speak Ukrainian, Russian, and English.</p>
         <p class="row"><a class="lnk" href="https://www.instagram.com/hugspace.us/">Instagram</a><a class="lnk" href="https://www.linkedin.com/company/hugspace/">LinkedIn</a></p>
@@ -162,7 +166,7 @@
 </footer>
 
 <div class="bbar">
-  <a class="hs-btn btn-line btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
+  <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
   <a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a>
 </div>
 

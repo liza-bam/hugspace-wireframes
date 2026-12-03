@@ -19,7 +19,7 @@
 </div>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Hugspace</a>
+    <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="52" height="52"></a>
     <nav class="nav hide-t hide-p" aria-label="Main">
       <a href="index.html#help">Get help</a>
       <a href="index.html#groups">Groups</a>
@@ -28,12 +28,16 @@
       <a href="partners.html">Partners</a>
     </nav>
     <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="#" lang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="#" lang="uk" aria-current="false" aria-label="Українська">УКР</a>
-      <a href="#" lang="ru" aria-current="false" aria-label="Русский">РУС</a>
-    </div>
-    <a class="hdr-link hide-p" href="donate.html">Donate</a>
+    <details class="hs-lang">
+      <summary aria-label="Language: English"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>EN</summary>
+      <ul class="hs-lang-panel">
+        <li><a href="#" lang="en" aria-current="true"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>English</a></li>
+        <li><a href="#" lang="uk"><span class="hs-flag hs-flag-ua" aria-hidden="true"></span>Українська</a></li>
+        <li><a href="#" lang="ru"><span class="hs-flag hs-flag-ru" aria-hidden="true"></span>Русский</a></li>
+        <li><a href="#" lang="es"><span class="hs-flag hs-flag-mx" aria-hidden="true"></span>Español</a></li>
+      </ul>
+    </details>
+    <a class="hs-btn btn-s hide-p" href="donate.html">Donate</a>
     <a class="hs-btn hs-btn-dark btn-s hide-p" href="index.html#book">Get support</a>
     <a class="ibtn hide-d" href="menu.html" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
   </div>
@@ -41,15 +45,20 @@
 
 <main>
 
-<section class="sec-top bg-peach" aria-labelledby="a-h">
+<section class="sec-top bg-pale" aria-labelledby="a-h">
 <div class="wrap g">
   <div class="d-7 stack-l" style="align-self: center">
-    <p class="eyebrow muted">About Hugspace</p>
+    <p class="hs-eyebrow muted">About Hugspace</p>
     <h1 id="a-h" class="t1">Who we are</h1>
     <p class="lead measure">We are a team of volunteers who were once newcomers to America. Each of us faced the challenges of starting over—from finding an apartment and a first job to building new connections and a sense of belonging.</p>
-    <ul class="tags" aria-label="What we offer"><li class="hs-tag hs-tag-apricot">Free</li><li class="hs-tag tag-line">Remote</li><li class="hs-tag tag-line">U.S. and Canada</li><li class="hs-tag tag-line">Ukrainian · Russian · English</li></ul>
+    <ul class="hs-facts" aria-label="What we offer">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Free</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>Remote</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>U.S. and Canada</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ukrainian · Russian · English</li>
+    </ul>
   </div>
-  <div class="d-5" role="img" aria-label="Team photo, to come" style="aspect-ratio: 4 / 3; border-radius: 25px; background: var(--leaf)"></div>
+  <div class="d-5" role="img" aria-label="Team photo, to come" style="aspect-ratio: 4 / 3; border-radius: 25px; background: var(--primary-light)"></div>
 </div>
 </section>
 
@@ -69,14 +78,14 @@
 </div>
 </section>
 
-<section class="sec bg-peach" aria-labelledby="why-h">
+<section class="sec bg-pale" aria-labelledby="why-h">
 <div class="wrap g">
   <div class="d-7 stack">
     <h2 id="why-h" class="t2">Why Hugspace?</h2>
     <p class="read">Hugspace is a warmline, an academy, and a peer community. We all need a safe space to talk and feel understood. While the U.S. programs for refugees exist, they often lack cultural support. That is why we created Hugspace—a space, where you can get a hug—physical or emotional. Studies confirm that hugs ease pain, anxiety, and depression.</p>
     <p class="read">Our peer navigators are fluent in Ukrainian, English, and Russian and are just a call away to support you through the resettlement journey. We also partner with certified trainers to teach stress management, meditation, and breathing exercises.</p>
   </div>
-  <div class="d-5 card-leaf stack" style="align-self: center">
+  <div class="d-5 card-light stack" style="align-self: center">
     <p class="t5 b">All of our services are free, remote, and available to people in the U.S. and Canada.</p>
     <p>We speak Ukrainian, Russian, and English.</p>
     <a class="hs-btn hs-btn-dark btn-s self-start hide-p" href="index.html#book">Get support</a>
@@ -89,22 +98,22 @@
   <div class="sh"><h2 id="do-h" class="t2">What we do</h2><p class="lead muted measure">Building a community that fosters personal growth, resilience, and meaningful connections is our ambitious yet realistic goal.</p></div>
   <div class="g eq">
     <article class="d-4 card-line stack">
-      <span class="hs-tag hs-tag-apricot">Open</span>
-      <h3 class="t4">Heal | Warmline</h3>
+      <p class="hs-eyebrow">Heal <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Open</span></p>
+      <h3 class="t4">Warmline</h3>
       <p class="b">Providing first emotional relief</p>
       <p class="muted">Our warmline provides non-emergency emotional support, staffed by Peer Navigators who understand your challenges firsthand. They offer attentive listening, compassionate support, and connect you with resources.</p>
       <a class="lnk self-start" href="index.html#book" style="margin-top: auto">Book a free call</a>
     </article>
     <article class="d-4 card-line stack">
-      <span class="hs-tag hs-tag-sun">Coming soon</span>
-      <h3 class="t4">Uplift | Academy</h3>
+      <p class="hs-eyebrow">Uplift <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Coming soon</span></p>
+      <h3 class="t4">Academy</h3>
       <p class="b">Empowering through education and skill-building</p>
       <p class="muted">Effective techniques to enhance emotional awareness and navigate life's challenges: meditation, breathing exercises, and movement therapy.</p>
       <a class="lnk self-start" href="#" style="margin-top: auto">Get news when it opens</a>
     </article>
     <article class="d-4 card-line stack">
-      <span class="hs-tag hs-tag-apricot">Open</span>
-      <h3 class="t4">Grow | Community</h3>
+      <p class="hs-eyebrow">Grow <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Open</span></p>
+      <h3 class="t4">Community</h3>
       <p class="b">Fostering integration and meaningful connections</p>
       <p class="muted">Peer-to-peer meetings where every voice matters, to reduce social isolation and foster belonging for all.</p>
       <a class="lnk self-start" href="index.html#groups" style="margin-top: auto">Find a group</a>
@@ -127,7 +136,7 @@
 </div>
 </section>
 
-<section class="sec bg-peach" id="leaders" aria-labelledby="leaders-h">
+<section class="sec bg-pale" id="leaders" aria-labelledby="leaders-h">
 <div class="wrap">
   <div class="sh"><h2 id="leaders-h" class="t2">Group leaders</h2><p class="muted">Each card opens the leader's page. <span class="tbc">[Only Valentyna's page is drawn so far.]</span></p></div>
   <div class="lcards">
@@ -180,7 +189,7 @@
   <div class="wrap">
     <div class="g">
       <div class="d-4 stack">
-        <a class="logo" href="index.html">Hugspace</a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="88" height="88"></a>
         <p class="t5">Where you are seen, heard, valued</p>
         <p class="muted">All of our services are free, remote, and available to people in the U.S. and Canada. We speak Ukrainian, Russian, and English.</p>
         <p class="row"><a class="lnk" href="https://www.instagram.com/hugspace.us/">Instagram</a><a class="lnk" href="https://www.linkedin.com/company/hugspace/">LinkedIn</a></p>
@@ -237,7 +246,7 @@
 </footer>
 
 <div class="bbar">
-  <a class="hs-btn btn-line btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
+  <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
   <a class="hs-btn hs-btn-dark btn-s" href="book.html">Get support</a>
 </div>
 

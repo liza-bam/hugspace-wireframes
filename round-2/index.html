@@ -19,7 +19,7 @@
 </div>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Hugspace</a>
+    <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="52" height="52"></a>
     <nav class="nav hide-t hide-p" aria-label="Main">
       <a href="index.html#help">Get help</a>
       <a href="index.html#groups">Groups</a>
@@ -28,12 +28,16 @@
       <a href="partners.html">Partners</a>
     </nav>
     <span class="sp"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="#" lang="en" aria-current="true" aria-label="English">EN</a>
-      <a href="#" lang="uk" aria-current="false" aria-label="Українська">УКР</a>
-      <a href="#" lang="ru" aria-current="false" aria-label="Русский">РУС</a>
-    </div>
-    <a class="hdr-link hide-p" href="donate.html">Donate</a>
+    <details class="hs-lang">
+      <summary aria-label="Language: English"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>EN</summary>
+      <ul class="hs-lang-panel">
+        <li><a href="#" lang="en" aria-current="true"><span class="hs-flag hs-flag-us" aria-hidden="true"></span>English</a></li>
+        <li><a href="#" lang="uk"><span class="hs-flag hs-flag-ua" aria-hidden="true"></span>Українська</a></li>
+        <li><a href="#" lang="ru"><span class="hs-flag hs-flag-ru" aria-hidden="true"></span>Русский</a></li>
+        <li><a href="#" lang="es"><span class="hs-flag hs-flag-mx" aria-hidden="true"></span>Español</a></li>
+      </ul>
+    </details>
+    <a class="hs-btn btn-s hide-p" href="donate.html">Donate</a>
     <a class="hs-btn hs-btn-dark btn-s hide-p" href="index.html#book">Get support</a>
     <a class="ibtn hide-d" href="menu.html" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
   </div>
@@ -44,19 +48,19 @@
 <section class="hero" aria-labelledby="hero-h">
 <div class="wrap g">
   <div class="d-7 hero-text stack-l">
-    <p class="eyebrow">For immigrants, refugees, and underserved communities</p>
+    <p class="hs-eyebrow">For immigrants, refugees, and underserved communities</p>
     <h1 id="hero-h" class="t1">Where you are seen, heard, valued</h1>
     <p class="lead measure">Feeling stressed or overwhelmed? Take a deep breath—we have got your back!</p>
-    <ul class="tags" aria-label="What we offer">
-      <li class="hs-tag hs-tag-apricot">Free</li>
-      <li class="hs-tag tag-line">Remote</li>
-      <li class="hs-tag tag-line">U.S. and Canada</li>
-      <li class="hs-tag tag-line">Ukrainian · Russian · English</li>
+    <ul class="hs-facts" aria-label="What we offer">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Free</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>Remote</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>U.S. and Canada</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ukrainian · Russian · English</li>
     </ul>
     <div class="row">
       <a class="hs-btn hs-btn-dark hide-p" href="#book">Get support</a>
       <a class="hs-btn hs-btn-dark hide-d hide-t" href="book.html">Get support</a>
-      <a class="lnk" href="#groups">Find a group</a>
+      <a class="hs-btn hs-btn-outline" href="#groups">Find a group</a>
     </div>
     <p>Or call <a class="lnk" href="tel:+18002078939">+1 800-207-8939</a></p>
   </div>
@@ -112,7 +116,7 @@
 </div>
 </section>
 
-<section class="sec bg-peach" id="groups" aria-labelledby="groups-h">
+<section class="sec bg-pale" id="groups" aria-labelledby="groups-h">
 <div class="wrap stack-xl">
   <div>
     <div class="sh-row" style="margin-bottom: 20px">
@@ -151,7 +155,7 @@
     <article class="gcard d-6" aria-labelledby="g-safespace" data-type="support" data-lang="uk" data-status="open">
       <div class="gcard-in">
         <div class="stack">
-          <ul class="tags"><li class="hs-tag hs-tag-apricot">Registration open</li><li class="hs-tag">Emotional support</li></ul>
+          <p class="hs-eyebrow">Emotional support <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Registration open</span></p>
           <h3 id="g-safespace" class="t4"><a href="safespace.html">Safespace. Ukrainian Support Groups</a></h3>
           <p class="muted">Adjusting to a new life can be exhausting. Safespace is a place you can come back to for support, understanding, and a sense of connection.</p>
           <div class="who"><span class="ph ph-40" aria-hidden="true"></span><span class="stack-s" style="gap: 0"><a class="b" href="valentyna-petrenko.html">Valentyna Petrenko</a><span class="small muted">Psychologist-coach</span></span></div>
@@ -165,7 +169,7 @@
             <dt>Size</dt><dd>Up to 12 · <span class="tbc">[N] spots left</span></dd>
             <dt>Format</dt><dd>Online · Tuesdays · 90 min</dd>
           </dl>
-          <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a><a class="lnk" href="safespace.html">Details<span class="sr"> about Safespace</span></a></div>
+          <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 8</a><a class="hs-btn hs-btn-outline btn-s" href="safespace.html">Details<span class="sr"> about Safespace</span></a></div>
         </div>
       </div>
     </article>
@@ -173,7 +177,7 @@
     <article class="gcard d-6" aria-labelledby="g-job" data-type="career" data-lang="en" data-status="open">
       <div class="gcard-in">
         <div class="stack">
-          <ul class="tags"><li class="hs-tag hs-tag-apricot">Registration open</li><li class="hs-tag">Career</li></ul>
+          <p class="hs-eyebrow">Career <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Registration open</span></p>
           <h3 id="g-job" class="t4"><a href="#groups">Job Search Coaching Workshops</a></h3>
           <p class="muted">Looking for a job in the U.S.? Practical career guidance, peer learning, and expert coaching for immigrants and refugees.</p>
           <div class="who"><span class="ph ph-40" aria-hidden="true"></span><span class="stack-s" style="gap: 0"><span class="b">Nicole DeLucce</span><span class="small muted">HR and recruiting professional</span></span></div>
@@ -187,7 +191,7 @@
             <dt>Size</dt><dd>Up to 15 · <span class="tbc">[N] spots left</span></dd>
             <dt>Format</dt><dd>Online · Saturdays · 2 hours</dd>
           </dl>
-          <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 5</a><a class="lnk" href="#groups">Details<span class="sr"> about the Job Search Workshops</span></a></div>
+          <div class="gc-acts"><a class="hs-btn hs-btn-dark btn-s" href="session.html">Register for Dec 5</a><a class="hs-btn hs-btn-outline btn-s" href="#groups">Details<span class="sr"> about the Job Search Workshops</span></a></div>
         </div>
       </div>
     </article>
@@ -195,7 +199,7 @@
     <article class="gcard d-6" aria-labelledby="g-next" data-type="coaching" data-status="waitlist">
       <div class="gcard-in">
         <div class="stack">
-          <ul class="tags"><li class="hs-tag hs-tag-sun">Waitlist</li><li class="hs-tag">Coaching</li></ul>
+          <p class="hs-eyebrow">Coaching <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Waitlist</span></p>
           <h3 id="g-next" class="t4"><a href="#groups">Next Steps. Life-Coaching Groups</a></h3>
           <p class="muted">A small, supportive group for people who are ready to move forward.</p>
           <div class="who"><span class="phs" aria-hidden="true"><span class="ph ph-40"></span><span class="ph ph-40"></span><span class="ph ph-40"></span></span><span class="small">Natallia Meitine, Tatiana Gorodnicheva, Marina Shchelochkova</span></div>
@@ -208,7 +212,7 @@
             <dt>Size</dt><dd>Up to 5</dd>
             <dt>Format</dt><dd>Online · weekly · 90 min</dd>
           </dl>
-          <div class="gc-acts"><button type="button" class="hs-btn btn-line btn-s">Join the waitlist</button><a class="lnk" href="#groups">Details<span class="sr"> about Next Steps</span></a></div>
+          <div class="gc-acts"><button type="button" class="hs-btn btn-s">Join the waitlist</button><a class="hs-btn hs-btn-outline btn-s" href="#groups">Details<span class="sr"> about Next Steps</span></a></div>
         </div>
       </div>
     </article>
@@ -216,7 +220,7 @@
     <article class="gcard d-6" aria-labelledby="g-lab" data-type="career" data-status="waitlist">
       <div class="gcard-in">
         <div class="stack">
-          <ul class="tags"><li class="hs-tag hs-tag-sun">Waitlist</li><li class="hs-tag">Career</li></ul>
+          <p class="hs-eyebrow">Career <span class="hs-eyebrow-sep" aria-hidden="true">|</span> <span class="hs-eyebrow-status">Waitlist</span></p>
           <h3 id="g-lab" class="t4"><a href="#groups">Career Lab. Tech Career Coaching</a></h3>
           <p class="muted">Expert feedback, peer learning, and practical coaching for IT professionals: resumes, interviews, and today's job market.</p>
           <div class="who"><span class="ph ph-40" aria-hidden="true"></span><span class="stack-s" style="gap: 0"><span class="b">Tatiana Kerzhner</span><span class="small muted">Career coach</span></span></div>
@@ -229,7 +233,7 @@
             <dt>Size</dt><dd><span class="tbc">[to confirm]</span></dd>
             <dt>Format</dt><dd>Online · weekly · 90 min</dd>
           </dl>
-          <div class="gc-acts"><button type="button" class="hs-btn btn-line btn-s">Join the waitlist</button><a class="lnk" href="#groups">Details<span class="sr"> about Career Lab</span></a></div>
+          <div class="gc-acts"><button type="button" class="hs-btn btn-s">Join the waitlist</button><a class="hs-btn hs-btn-outline btn-s" href="#groups">Details<span class="sr"> about Career Lab</span></a></div>
         </div>
       </div>
     </article>
@@ -296,7 +300,7 @@
           <p class="dh hide-d">Tuesday, December 15</p>
           <a class="srow hide-d" href="safespace.html"><span class="nm">Safespace · practice group, 2 of 3</span><span class="meta">6:00 PM PT · for people registered on Dec 8</span><span class="go">Details</span></a>
         </div>
-        <a class="hs-btn btn-line btn-s hide-d" href="#calendar" style="margin-top: 20px">Show more dates</a>
+        <a class="hs-btn hs-btn-outline btn-s hide-d" href="#calendar" style="margin-top: 20px">Show more dates</a>
         <p class="small muted hide-t hide-p" style="margin-top: 16px">Dec 1 was the free open session for December. The next free session is Tue, Jan 5.</p>
       </div>
     </div>
@@ -319,7 +323,7 @@
       <h3 class="t5">What groups are not</h3>
       <ul class="ticks no"><li>Individual therapy</li><li>Crisis support</li><li>Clinical diagnosis</li><li>Specialized mental health treatment</li></ul>
     </div>
-    <div class="d-4 card-leaf stack">
+    <div class="d-4 card-light stack">
       <h3 class="t5">Need individual support?</h3>
       <p>If you're experiencing significant emotional distress, a support group may not be the right level of support. Book a free consultation and we’ll help connect you with the right resources.</p>
       <a class="hs-btn hs-btn-dark btn-s self-start hide-p" href="#book">Book a free consultation</a>
@@ -362,14 +366,14 @@
 
 <section class="sec no-top" aria-label="Get involved">
 <div class="wrap g eq">
-  <div class="d-6 band leaf">
-    <p class="eyebrow">Volunteer</p>
+  <div class="d-6 band light">
+    <p class="hs-eyebrow">Volunteer</p>
     <h2 class="t3">Be someone who you wish was there for you in your time of need</h2>
     <p>9 open roles. Remote and flexible, most about 5 hours a week.</p>
     <a class="hs-btn hs-btn-dark btn-s self-start" href="volunteer.html">See open roles</a>
   </div>
-  <div class="d-6 band peach">
-    <p class="eyebrow">Donate</p>
+  <div class="d-6 band pale">
+    <p class="hs-eyebrow">Donate</p>
     <h2 class="t3">Help us support someone in need</h2>
     <fieldset class="hs-seg"><legend class="hs-sr">How often</legend><label><input type="radio" name="h-freq" value="monthly" checked>Monthly</label><label><input type="radio" name="h-freq" value="once">One time</label></fieldset>
     <div class="hs-choice">
@@ -395,7 +399,7 @@
   <div class="wrap">
     <div class="g">
       <div class="d-4 stack">
-        <a class="logo" href="index.html">Hugspace</a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="Hugspace" width="88" height="88"></a>
         <p class="t5">Where you are seen, heard, valued</p>
         <p class="muted">All of our services are free, remote, and available to people in the U.S. and Canada. We speak Ukrainian, Russian, and English.</p>
         <p class="row"><a class="lnk" href="https://www.instagram.com/hugspace.us/">Instagram</a><a class="lnk" href="https://www.linkedin.com/company/hugspace/">LinkedIn</a></p>
@@ -452,7 +456,7 @@
 </footer>
 
 <div class="bbar">
-  <a class="hs-btn btn-line btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
+  <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call</a>
   <a class="hs-btn hs-btn-dark btn-s" href="book.html">Get support</a>
 </div>
 
