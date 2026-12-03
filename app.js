@@ -7,15 +7,6 @@ const first = x => t(x).split(/(?<=[.!?])\s+(?=[A-ZА-ЯІЇЄҐ])/)[0];
 const tl = x => x == null ? [] : Array.isArray(x) ? x : (x[lang] ?? x.en ?? []);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const tc = s => s;
-/* sample values for what the site does not have yet; group data comes from the booking system */
-const SAMPLE = {spots: "4 of 12 left", join: "Zoom link by email after you register", time: {"job-search": "10:00"}, theme: "Living between two homes", size: {"career-lab": 8},
-  next: {"next-steps": "Next group starts Thu, Jan 8", "career-lab": "Next group starts Mon, Jan 12"}, line: {"career-lab": "Online • Mondays • 90 min • in English", "next-steps": "Online • Thursdays • 90 min • in Ukrainian and English"},
-  lang: {"next-steps": ["uk", "en"], "career-lab": ["en"]}, price: {"next-steps": "Free", "career-lab": "Free"}, ein: "92-4417305",
-  nums: [["1,200", "people helped"], ["450", "sessions run"], ["60", "volunteers"]], amounts: [["$25", "one support call"], ["$50", "a month of group sessions for one person"], ["$100", "training for one navigator"], ["$250", "a group for a month"]],
-  roles: ["Founder", "Program director", "Warmline lead", "Volunteer coordinator", "Partnerships", "Group facilitator"], where: "Remote, Flexible, 3 hrs/week",
-  partners: ["Bay Area Newcomers Network", "Pacific Peer Line"], training: "Two evening trainings before your first call, a lead on every shift, and a monthly debrief with a psychologist.",
-  next: {"next-steps": "Next group starts Thu, Jan 8", "career-lab": "Next group starts Mon, Jan 12"}, after: "We reply within 5 days and set up a 20-minute intro call.", story: "“After three months in the group I found my first job here.” Olena, Safespace",
-  match: "Ask your employer to match your gift; for a donor-advised fund, recommend a grant to Ukraine Liberty Fund."};
 const leader = id => SITE.leaders.find(l => l.id === id);
 const grp = id => SITE.groups.find(g => g.id === id);
 const short = g => g.short || t(g.name).split(".")[0];
@@ -33,11 +24,13 @@ function sessions(from, days) {
   return out.filter(s => (filt.cat === "all" || s.g.category === filt.cat) && (filt.lang === "all" || gLang(s.g).includes(filt.lang)) && (filt.day === "all" || s.d.getDay() === +filt.day));
 }
 const fmt = d => u("wd")[d.getDay()] + ", " + u("month")[d.getMonth() + 1].slice(0, 3) + " " + d.getDate();
-const timeOf = g => (g.schedule && g.schedule.time || SAMPLE.time[g.id] || "") + " " + u("pt");
-const nextOf = g => { const s = sessions(TODAY, 42).find(x => x.g === g); return s ? fmt(s.d) + ", " + timeOf(g) : SAMPLE.next[g.id] || ""; };
-const gLang = g => g.language || SAMPLE.lang[g.id] || [];
-const gPrice = g => g.price ? esc(t(g.price)) : g.free ? u("free") : SAMPLE.price[g.id];
-const gLine = g => esc(t(g.line)) || SAMPLE.line[g.id];
+const timeOf = g => g.schedule && g.schedule.time ? g.schedule.time + " " + u("pt") : "";
+const nextOf = g => { const s = sessions(TODAY, 42).find(x => x.g === g); return s ? [fmt(s.d), timeOf(g)].filter(Boolean).join(", ") : u("wl"); };
+const gLang = g => g.language || [];
+const gPrice = g => g.price ? esc(t(g.price)) : g.free ? u("free") : "";
+/* a definition list of the facts the site has; a missing one is skipped */
+const DL = (pairs, cls = "") => `<dl class="${cls}">${pairs.filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join("")}</dl>`;
+const gLine = g => esc(t(g.line));
 const groupsShown = () => SITE.groups.filter(g => (filt.cat === "all" || g.category === filt.cat) && (filt.lang === "all" || gLang(g).includes(filt.lang)));
 
 /* ---------- the grid: 12 columns on desktop and small display, 8 on tablet, 4 on phone ---------- */
@@ -72,13 +65,13 @@ function Footer() {
     ${C(12, 8, 4, `<a>${u("privacy")}</a>&emsp;<a>${u("terms")}</a>`, "legal")}</div></footer>`;
 }
 function SignUp(kind, g) {
-  if (open["sent-" + kind]) return `<p class="msg">${kind === "news" ? "You are signed up. The next update comes at the start of the month." : "You are on the list for " + esc(short(g)) + "."}</p>`;
+  if (open["sent-" + kind]) return `<p class="msg">Thank you.</p>`;
   return `<form class="frm" data-send="${kind}">${kind === "wait" ? `<label>Name<input></label><label>Group<input value="${esc(short(g))}"></label>` : ""}<label>${u("email")}<input type="email"></label>
     <button class="btn fill">${kind === "wait" ? u("waitlist") : "Sign up"}</button></form>`;
 }
 
-const partners = () => SITE.partners.filter(p => !p.startsWith("[")).concat(SAMPLE.partners);
-const Nums = n => `<div class="nums">${SAMPLE.nums.slice(0, n).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
+/* the footer's partner logos: names where the site gives one, else the address the logo links to */
+const partners = () => SITE.partners.filter(p => !p.startsWith("[")).concat(["hmir.org", "cirh.phi.org"]);
 
 /* ---------- groups and calendar ---------- */
 function Filters() {
@@ -89,9 +82,9 @@ function GroupRows() {
   const gs = groupsShown();
   const act = g => g.status === "open" ? `<button class="btn fill" data-pop="register:${g.id}">${u("register")}</button>` : `<button class="btn fill" data-pop="wait:${g.id}">${u("waitlist")}</button>`;
   if (isP()) return `<div class="grows">${gs.map(g => `<div class="grow"><h3><a data-go="group:${g.id}">${esc(t(g.name))}</a></h3><p class="mut">${gLine(g)}</p>
-    <dl><dt>${u("nextDate")}</dt><dd>${nextOf(g)}</dd><dt>${u("price")}</dt><dd>${gPrice(g)}</dd><dt>Spots</dt><dd>${g.status === "open" ? SAMPLE.spots : u("wl")}</dd></dl>${act(g)}</div>`).join("")}</div>`;
-  return `<table class="gtable"><thead><tr><th>Group</th><th>${u("nextDate")}</th><th>${u("price")}</th>${isT() ? "" : `<th>${u("lang")}</th>`}<th>Spots</th><th></th></tr></thead><tbody>
-    ${gs.map(g => `<tr><td><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a><span class="mut">${gLine(g)}</span></td><td>${nextOf(g)}</td><td>${gPrice(g)}</td>${isT() ? "" : `<td>${gLang(g).map(langName).join(", ")}</td>`}<td>${g.status === "open" ? SAMPLE.spots : u("wl")}</td><td class="r">${act(g)}</td></tr>`).join("")}</tbody></table>`;
+    ${DL([[u("nextDate"), nextOf(g)], [u("price"), gPrice(g)]])}${act(g)}</div>`).join("")}</div>`;
+  return `<table class="gtable"><thead><tr><th>Group</th><th>${u("nextDate")}</th><th>${u("price")}</th>${isT() ? "" : `<th>${u("lang")}</th>`}<th></th></tr></thead><tbody>
+    ${gs.map(g => `<tr><td><a class="gname" data-go="group:${g.id}">${esc(t(g.name))}</a><span class="mut">${gLine(g)}</span></td><td>${nextOf(g)}</td><td>${gPrice(g)}</td>${isT() ? "" : `<td>${gLang(g).map(langName).join(", ")}</td>`}<td class="r">${act(g)}</td></tr>`).join("")}</tbody></table>`;
 }
 function CalControls(withFilters) {
   return `<div class="calctl"><button class="btn" data-cal="today">Today</button><button class="btn" data-cal="prev">Previous</button><span class="mo">${u("month")[month + 1]} ${year}</span><button class="btn" data-cal="next">Next</button>
@@ -104,7 +97,7 @@ function Month(onlyG) {
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const ss = list.filter(s => s.d.toDateString() === d.toDateString());
-    h += `<div class="day ${d.getMonth() !== month ? "out" : ""} ${d.toDateString() === TODAY.toDateString() ? "today" : ""}"><span class="n">${d.getDate()}</span>${ss.map(s => `<button class="ev" data-pop="session:${s.g.id}:${+s.d}">${s.g.schedule.time || SAMPLE.time[s.g.id] || ""} ${esc(short(s.g))}</button>`).join("")}</div>`;
+    h += `<div class="day ${d.getMonth() !== month ? "out" : ""} ${d.toDateString() === TODAY.toDateString() ? "today" : ""}"><span class="n">${d.getDate()}</span>${ss.map(s => `<button class="ev" data-pop="session:${s.g.id}:${+s.d}">${s.g.schedule.time || ""} ${esc(short(s.g))}</button>`).join("")}</div>`;
   }
   return h + `</div>`;
 }
@@ -128,8 +121,8 @@ function Calendar(onlyG) {
 /* ---------- pages ---------- */
 function Home() {
   const ms = SITE.mainService, counts = c => SITE.groups.filter(g => g.category === c).length;
-  const booking = `<div class="embed"><b>Book a free one-on-one call</b><span>Booking calendar (Acuity): pick a day and time</span><span class="note">Asks for name, email and phone</span></div>`;
-  const introText = `<h1>${first(SITE.about.why[0])}</h1><p class="lead">${t(SITE.promise)}</p>
+  const booking = `<div class="embed"><b>Book a free one-on-one call</b><span>Booking calendar (Acuity): pick a day and time</span></div>`;
+  const introText = `<h1>${t(SITE.tagline)}</h1><p class="lead">${first(SITE.about.why[0])} ${t(SITE.about.who[2])}</p><p>${t(SITE.promise)}</p>
     <ul class="progs">${SITE.about.programs.map(p => `<li><b>${t(p.name)}</b><span class="mut">${t(p.sub)}${p.status === "soon" ? ", coming soon" : ""}</span></li>`).join("")}</ul>
     <div class="acts"><a class="btn fill" data-go="home#book">${u("bookCall")}</a><a class="btn" data-go="home#calendar">${u("find")}</a></div>`;
   const book = `<div id="book"><h2>${t(ms.title)}</h2>${ms.text.map(p => `<p>${t(p)}</p>`).join("")}
@@ -141,7 +134,7 @@ function Home() {
       ? `<button class="kind" data-go="home#book"><b>${k[1]}</b><span>${u("bookCall")}</span></button>`
       : `<button class="kind ${filt.cat === k[0] ? "on" : ""}" data-f="cat:${k[0]}"><b>${k[1]}</b><span>${k[2]} ${k[2] === 1 && lang === "en" ? "group" : u("n")}</span></button>`)).join(""), "help");
   const cal = S(H(u("groups"), Calendar()) + C(12, 8, 4, `<h3>Groups</h3>${GroupRows()}`), "calendar");
-  const about = S(C(6, 8, 4, `<h2>${u("about")}</h2><p>${t(SITE.about.who[0])}</p>`) + C(6, 8, 4, `${Nums(2)}<button class="btn" data-go="about">More about us</button>`, "end"));
+  const about = S(C(8, 8, 4, `<h2>${u("about")}</h2><p>${t(SITE.about.who[0])}</p><button class="btn" data-go="about">More about us</button>`) + C(4, 8, 4, `<p class="motto">${t(SITE.volunteer.motto)}</p>`, "end"));
   return intro + help + cal + BeforeJoin() + about + Bands();
 }
 function BeforeJoin() {
@@ -151,13 +144,13 @@ function BeforeJoin() {
   return isP() ? S(C(12, 8, 4, `<details><summary><h2>${u("before")}</h2></summary><div class="g">${cells}</div></details>`)) : S(H(u("before")) + cells);
 }
 function Bands() {
-  return S(C(6, 4, 4, `<div class="band"><h3>${u("forVol")}</h3><p>${u("volLead")}</p><button class="btn fill" data-go="volunteer">See open roles</button></div>`)
-    + C(6, 4, 4, `<div class="band"><h3>${u("forDon")}</h3><p>${u("donLead")}</p><button class="btn fill" data-go="donate">Give</button></div>`));
+  return S(C(6, 4, 4, `<div class="band"><h3>${u("form")}</h3><p>${t(SITE.volunteer.motto)}</p><button class="btn fill" data-go="volunteer">See open roles</button></div>`)
+    + C(6, 4, 4, `<div class="band"><h3>${t(SITE.donateText.title)}</h3><p>${t(SITE.donateText.text[1])}</p><button class="btn fill" data-go="donate">Give</button></div>`));
 }
 function Group() {
   const g = grp(gid), ls = g.leaders.map(leader).filter(Boolean);
   const cta = g.status === "open" ? `<button class="btn fill" data-pop="register:${g.id}">${u("register")}</button>` : `<button class="btn fill" data-pop="wait:${g.id}">${u("waitlist")}</button>`;
-  const facts = `<div class="factbox"><dl class="facts"><dt>${u("nextDate")}</dt><dd>${nextOf(g)}</dd><dt>${u("price")}</dt><dd>${gPrice(g)}</dd><dt>${u("lang")}</dt><dd>${gLang(g).map(langName).join(", ")}</dd><dt>${u("size")}</dt><dd>${u("upTo")} ${g.size || SAMPLE.size[g.id]}</dd></dl><div class="acts">${cta}<button class="btn" data-pop="share">Share</button></div></div>`;
+  const facts = `<div class="factbox">${DL([[u("nextDate"), nextOf(g)], [u("price"), gPrice(g)], [u("lang"), gLang(g).map(langName).join(", ")], [u("size"), g.size ? u("upTo") + " " + g.size : ""]], "facts")}<div class="acts">${cta}<button class="btn" data-pop="share">Share</button></div></div>`;
   const aboutB = `<p>${t(g.intro)}</p>${tl(g.about).map(p => `<p>${t(p)}</p>`).join("")}${g.outcome ? `<p><b>${t(g.outcome)}</b></p>` : ""}`;
   const fold = (title, cells, openIt) => isP() ? S(C(12, 8, 4, `<details ${openIt ? "open" : ""}><summary><h2>${title}</h2></summary><div class="g">${cells}</div></details>`)) : S(H(title) + cells);
   const leaders = `<div class="mv lead-list"><h3>${u("leaders")}</h3>${g.leadersText ? `<p class="note">${t(g.leadersText)}</p>` : ""}${ls.map(l => `<button class="lrow" data-pop="person:${l.id}"><span class="ph"></span><span><b>${t(l.name)}</b><br><span class="mut">${t(l.role)}</span></span></button>`).join("")}</div>`;
@@ -166,45 +159,39 @@ function Group() {
     + (isP() ? C(4, 8, 4, facts) + C(8, 8, 4, `<h2>${u("aboutGroup")}</h2>${aboutB}`) + C(4, 8, 4, howB + leaders) : C(8, 8, 4, `<h2>${u("aboutGroup")}</h2>${aboutB}` + howB, "bal-a") + C(4, 8, 4, facts + leaders, "bal-b")));
   const topics = (g.topicSets || []).map(s => fold(t(s.title) + (s.sub ? `<span class="mut sub2">${t(s.sub)}</span>` : ""),
     s.items.map(i => C(3, 4, 4, `<div class="tile">${i.month ? `<span class="mut">${u("month")[i.month]}</span>` : ""}<b>${t(i.name)}</b>${i.q ? `<i>${t(i.q)}</i>` : ""}<span>${t(i.text)}</span>${i.list ? ul(tl(i.list)) : ""}</div>`)).join(""))).join("");
-  const sess = S(H(u("upcoming"), g.status === "open" ? Calendar(g) : `<p>${SAMPLE.next[g.id]}</p>${cta}`));
+  const sess = S(H(u("upcoming"), g.status === "open" ? Calendar(g) : cta));
   return head + topics + sess + BeforeJoin() + (isP() ? `<div class="pin">${cta}</div>` : "");
 }
 function About() {
   const a = SITE.about;
-  return S(C(7, 8, 4, `<h1>${u("whoWe")}</h1>${a.who.map(p => `<p>${t(p)}</p>`).join("")}`) + C(5, 8, 4, `<h2>${u("why")}</h2>${a.why.map(p => `<p>${t(p)}</p>`).join("")}<h2>What we have achieved</h2>${Nums(3)}`))
+  return S(C(7, 8, 4, `<h1>${u("whoWe")}</h1>${a.who.map(p => `<p>${t(p)}</p>`).join("")}`) + C(5, 8, 4, `<h2>${u("why")}</h2>${a.why.map(p => `<p>${t(p)}</p>`).join("")}`))
     + S(H(u("programs"), `<p class="lead">${t(a.programsIntro)}</p>`) + a.programs.map(p => C(4, 8, 4, `<div class="tile"><b>${t(p.name)}</b><span class="mut">${t(p.sub)}</span><span>${t(p.text)}</span>${p.status === "soon" ? `<span class="tag">Coming soon</span>` : ""}</div>`)).join(""))
-    + S(H(u("team")) + a.team.map((n, i) => C(2, 2, 2, personBtn(`team:${i}`, n, SAMPLE.roles[i]))).join(""))
+    + S(H(u("team")) + a.team.map(n => C(2, 2, 2, `<div class="person"><span class="ph"></span><b>${n}</b></div>`)).join(""))
     + S(H(u("leaders")) + SITE.leaders.map(l => C(2, 2, 2, personBtn(`person:${l.id}`, t(l.name), t(l.role)))).join(""))
     + S(H(u("partners")) + partners().map(p => C(3, 2, 2, `<div class="logo-box">${p}</div>`)).join(""))
     + Bands();
 }
 function Volunteer() {
   const v = SITE.volunteer, skills = [...new Set(v.roles.flatMap(r => r.skills))];
-  const roles = `<div class="rlist">${v.roles.map((r, i) => `<div class="rrow ${role === i ? "sel" : ""}"><div class="rhead"><button class="lnk" data-role="${i}">${r.name}</button><span class="mut">${r.where || SAMPLE.where}</span><button class="btn" data-apply="${i}">${u("apply")}</button></div>
+  const roles = `<div class="rlist">${v.roles.map((r, i) => `<div class="rrow ${role === i ? "sel" : ""}"><div class="rhead"><button class="lnk" data-role="${i}">${r.name}</button><span class="mut">${r.where || ""}</span><button class="btn" data-apply="${i}">${u("apply")}</button></div>
       ${role === i ? `<div class="rbody"><p>${r.text || ""}</p>${r.skills.length ? `<p class="mut">${r.skills.join(", ")}</p>` : ""}<button class="btn" data-pop="share">Share</button></div>` : ""}</div>`).join("")}</div>`;
-  const form = applied ? `<div class="msg"><b>Thank you.</b> ${SAMPLE.after}</div>` :
+  const form = applied ? `<div class="msg"><b>Thank you.</b></div>` :
     `<form class="frm" data-send="apply"><h3>${u("form")}</h3><label>Name<input></label><label>Phone<input></label><label>${u("email")}<input></label><label>${u("languages")}<input></label>
      ${isP() ? `<p class="note">The rest is asked later by email</p>` : `<fieldset><legend>${u("wantTo")}</legend><label class="ck"><input type="checkbox"> become a warmline navigator</label><label class="ck"><input type="checkbox"> share skills</label><label class="ck"><input type="checkbox"> join as a partner</label></fieldset><label>Role<input value="${role != null ? v.roles[role].name : ""}"></label>`}
      <button class="btn fill">${u("send")}</button></form>`;
   const filters = `<div class="fbar"><select class="fsel" aria-label="Any skill"><option>Any skill</option>${skills.map(x => `<option>${x}</option>`).join("")}</select><select class="fsel" aria-label="Any language"><option>Any language</option><option>Українська</option><option>English</option><option>Русский</option></select></div>`;
-  const side = `<h3>What happens next</h3><p>${SAMPLE.after}</p><h3>Warmline support and training</h3><p>${SAMPLE.training}</p><h3>Join as a partner</h3><p>In the same form: I want to join as a partner.</p>
+  const side = `<h3>Join as a partner</h3><p>In the same form: I want to join as a partner.</p>
     <h3>Ask a question</h3><p><a href="tel:${SITE.contact.phone}">${SITE.contact.phone}</a><br><a href="mailto:${SITE.contact.email}">${SITE.contact.email}</a></p><h3>Team and volunteer stories</h3><p><a data-go="about">${u("whoWe")}</a></p>`;
-  return S(C(8, 8, 4, `<h1>${u("volunteer")}</h1><p class="lead">${t(v.intro)}</p>`) + C(4, 8, 4, `<p class="motto">${t(v.motto)}</p>`, "end"))
+  return S(C(8, 8, 4, `<h1>${u("volunteer")}</h1><p class="lead">${t(v.intro)}</p><p class="motto">${t(v.motto)}</p>`) + C(4, 8, 4, side))
     + S(H(u("roles"), filters + roles))
-    + S(C(8, 8, 4, form) + C(4, 8, 4, side), "apply");
+    + S(C(12, 8, 4, form), "apply");
 }
 function Donate() {
   const d = SITE.donateText, c = SITE.contact;
-  if (gave) return S(C(8, 8, 4, `<h1>Thank you</h1><p>Receipt sent by email.</p><p><a>Change or cancel a monthly gift</a> (link in the receipt)</p><div class="acts"><button class="btn" data-pop="share">Share</button><button class="btn fill" data-go="volunteer">See open roles</button></div>`));
-  const pay = `<div class="paybox"><div class="seg"><button class="${give === "monthly" ? "on" : ""}" data-give="monthly">${u("monthly")}</button><button class="${give === "once" ? "on" : ""}" data-give="once">${u("once")}</button></div>
-      <div class="amts">${SAMPLE.amounts.map(a => `<button class="amt">${a[0]}<span class="mut">${a[1]}</span></button>`).join("")}<button class="amt">${u("other")}</button></div>
-      <button class="btn fill wide" data-give-go>Apple Pay / Google Pay</button><div class="cardf"><label>Card number<input></label><label>MM / YY<input></label><label>CVC<input></label></div>
-      <div class="acts"><button class="btn" data-give-go>Card</button><button class="btn" data-give-go>PayPal</button></div>
-      <details ${open.match ? "open" : ""}><summary>Employer match, donor-advised fund</summary><p>${SAMPLE.match} EIN ${SAMPLE.ein}, ${c.legal}, ${c.address}</p></details>
-      <button class="btn fill wide" data-give-go>Give</button></div>`;
-  const trust = `<h2>Who you give to</h2><p>${c.legal}<br>EIN ${SAMPLE.ein}<br>${c.address}</p><p><a data-go="about">${u("whoWe")}</a></p><h2>Impact</h2>${Nums(2)}<p>${SAMPLE.story}</p>
+  const pay = `<div class="paybox"><h2>${u("give")}</h2><div class="acts"><a class="btn fill">PayPal</a><a class="btn fill">Card</a></div></div>`;
+  const trust = `<h2>Who you give to</h2><p>${c.legal}<br>${c.address}</p><p><a data-go="about">${u("whoWe")}</a></p>
     <div class="band"><h3>Volunteer instead, or as well</h3><button class="btn" data-go="volunteer">See open roles</button></div>`;
-  return S(C(12, 8, 4, `<h1>${t(d.title)}</h1>${d.text.map(p => `<p class="lead">${t(p)}</p>`).join("")}`)) + S(C(7, 8, 4, pay) + C(5, 8, 4, trust));
+  return S(C(7, 8, 4, `<h1>${t(d.title)}</h1>${d.text.map(p => `<p class="lead">${t(p)}</p>`).join("")}${pay}`) + C(5, 8, 4, trust));
 }
 
 /* ---------- pop-ups and what opens in place ---------- */
@@ -214,22 +201,20 @@ function Pop() {
   let h = "", sheet = false;
   if (k === "session") {
     const g = grp(a), d = new Date(+b);
-    h = `<h3>${esc(t(g.name))}</h3><p class="mut">This session: ${SAMPLE.theme}</p><dl class="facts"><dt>${u("when")}</dt><dd>${fmt(d)}, ${timeOf(g)}, ${g.schedule.minutes} min</dd><dt>How to join</dt><dd>Online. ${SAMPLE.join}</dd>
-      <dt>${u("price")}</dt><dd>${g.price ? esc(t(g.price)) : u("free")}</dd><dt>${u("lang")}</dt><dd>${gLang(g).map(langName).join(", ")}</dd><dt>Spots</dt><dd>${SAMPLE.spots}</dd><dt>${u("contact")}</dt><dd><a>${SITE.contact.email}</a></dd></dl>
+    const set = (g.topicSets || [])[0], theme = set && set.items.find(i => i.month === d.getMonth() + 1);
+    h = `<h3>${esc(t(g.name))}</h3>${theme ? `<p class="mut">${u("month")[theme.month]}: ${t(theme.name)}</p>` : ""}${DL([[u("when"), [fmt(d), timeOf(g), g.schedule.minutes + " min"].filter(Boolean).join(", ")], [u("price"), gPrice(g)], [u("lang"), gLang(g).map(langName).join(", ")], [u("contact"), `<a>${SITE.contact.email}</a>`]], "facts")}
       <div class="acts"><button class="btn fill" data-pop="register:${g.id}">${u("register")}</button><button class="btn" data-pop="wait:${g.id}">${u("waitlist")}</button><button class="btn" data-pop="addcal">Add to my calendar</button></div>`;
   } else if (k === "register") {
     const g = grp(a);
-    h = `<h3>${u("register")}: ${esc(short(g))}</h3><div class="embed"><b>hugspace.as.me (Acuity)</b><span>The chosen session</span><span class="note">Asks for name, email and phone; practice groups pay $30 here</span></div><div class="acts"><button class="btn fill" data-pop="confirm">Register</button></div>`;
+    h = `<h3>${u("register")}: ${esc(short(g))}</h3><div class="embed"><b>hugspace.as.me (Acuity)</b><span>The chosen session</span></div><div class="acts"><button class="btn fill" data-pop="confirm">Register</button></div>`;
   } else if (k === "confirm") {
     h = `<h3>Confirmation</h3><p>You are registered.</p><button class="btn fill" data-pop="addcal">Add to my calendar</button>`;
-  } else if (k === "wait") { h = `<h3>${u("waitlist")}: ${esc(short(grp(a)))}</h3>${SignUp("wait", grp(a))}`;
+  } else if (k === "wait") { h = `<h3>${u("waitlist")}: ${esc(short(grp(a)))}</h3><div class="embed"><b>Waitlist form</b></div>`;
   } else if (k === "addcal") { h = `<h3>Add to my calendar</h3><div class="acts col"><button class="btn">Google Calendar</button><button class="btn">Apple</button><button class="btn">Outlook</button></div>`;
   } else if (k === "person") {
     const l = leader(a);
     h = `<div class="pp"><span class="ph big"></span><div><h3>${t(l.name)}</h3><p class="mut">${t(l.role)}</p></div></div>${l.bio.map(p => `<p>${t(p)}</p>`).join("")}
       <h4>Their groups</h4><p>${SITE.groups.filter(g => g.leaders.includes(a)).map(g => `<a data-go="group:${g.id}">${esc(short(g))}</a>`).join(", ")}</p>`;
-  } else if (k === "team") {
-    h = `<div class="pp"><span class="ph big"></span><div><h3>${SITE.about.team[+a]}</h3><p class="mut">${SAMPLE.roles[+a]}</p></div></div><p>Came to the U.S. as a newcomer and now helps others settle in. Speaks Ukrainian, Russian and English.</p>`;
   } else if (k === "menu") {
     sheet = true; h = `<h3>Menu</h3><nav class="mnav"><a data-go="home#help">${u("help")}</a><a data-go="home#calendar">${u("groups")}</a><a data-go="about">${u("whoWe")}</a><a data-go="volunteer">${u("volunteer")}</a><a data-go="donate">${u("donate")}</a></nav>`;
   } else if (k === "share") {
@@ -258,23 +243,21 @@ function render() {
   const p = site.querySelector(".pop"); if (p) p.scrollIntoView({block: "center"});
 }
 let lastDev = null;
-/* the movable blocks (how it works, leaders) go to whichever column keeps the two columns closest in height */
+/* the movable blocks (how it works, leaders) and the split (8/4 or 9/3) are tried in every combination; the one where the two columns end closest wins */
 function balance(site) {
   const a = site.querySelector(".bal-a"), b = site.querySelector(".bal-b");
   if (!a || !b || a.offsetTop !== b.offsetTop) return;
-  const mv = [...site.querySelectorAll(".mv")], base = el => el.offsetHeight - [...el.querySelectorAll(".mv")].reduce((s, m) => s + m.offsetHeight, 0);
-  const ha = base(a), hb = base(b), hs = mv.map(m => m.offsetHeight);
+  const mv = [...site.querySelectorAll(".mv")], place = (split, k) => {
+    a.style.setProperty("--d", split[0]); b.style.setProperty("--d", split[1]);
+    mv.forEach((m, i) => ((k >> i) & 1 ? a : b).appendChild(m));
+    return Math.abs(a.offsetHeight - b.offsetHeight);
+  };
   let best = null;
-  for (let k = 0; k < 1 << mv.length; k++) {
-    let x = ha, y = hb;
-    mv.forEach((m, i) => (k >> i) & 1 ? x += hs[i] : y += hs[i]);
-    if (!best || Math.abs(x - y) < best.d) best = {k, d: Math.abs(x - y)};
+  for (const split of [[8, 4], [9, 3]]) for (let k = 0; k < 1 << mv.length; k++) {
+    const d = place(split, k) + (split[0] === 9 ? 40 : 0);
+    if (!best || d < best.d) best = {split, k, d};
   }
-  mv.forEach((m, i) => ((best.k >> i) & 1 ? a : b).appendChild(m));
-  /* still uneven with the text column taller: widen it by one column and try again */
-  if (best.d > 100 && a.offsetHeight > b.offsetHeight && a.style.getPropertyValue("--d") === "8") {
-    a.style.setProperty("--d", 9); b.style.setProperty("--d", 3); balance(site);
-  }
+  place(best.split, best.k);
 }
 function go(to) {
   const [p, hash] = to.split("#");
