@@ -270,6 +270,19 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .fact-band .hs-facts svg{width:24px;height:24px}
 @container site (max-width:1199px){.fact-band .hs-facts{justify-content:flex-start;gap:14px 40px}}
 @container site (max-width:767px){.fact-band{padding:20px 0}.fact-band .hs-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;font-size:16px;line-height:22px}.fact-band .hs-facts li{align-items:flex-start}}
+/* Project: one programme on the Projects page, its photo in a soft round frame beside the words.
+   Rows take turns: photo left, then right. On phones the photo sits on top. */
+.projects{display:flex;flex-direction:column;gap:var(--sec)}
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
+.proj-pic{grid-column:span 5;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.proj-text{grid-column:span 7;display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.proj:nth-child(even) .proj-pic{order:2}
+.proj-sub{font-size:20px;line-height:1.5;font-weight:600;color:var(--primary-dark)}
+.proj-text .hs-btn{align-self:flex-start;margin-top:8px}
+/* Ask: the closing line of a page and its one button, on a pale band */
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+@container site (max-width:1199px){.proj{grid-template-columns:repeat(8,minmax(0,1fr))}.proj-pic{grid-column:span 3}.proj-text{grid-column:span 5}}
+@container site (max-width:767px){.proj{grid-template-columns:minmax(0,1fr);gap:20px}.proj-pic,.proj-text{grid-column:auto}.proj:nth-child(even) .proj-pic{order:0}.proj-sub{font-size:18px}.ask{flex-direction:column;align-items:flex-start}}
 .book{background:var(--white);color:var(--primary-dark);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card)}
 .acuity{border:1.5px dashed var(--edge);border-radius:var(--radius-md);padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--primary-pale)}
 /* Faces: real people, overlapping round photos in peach rings, with one line about them */
