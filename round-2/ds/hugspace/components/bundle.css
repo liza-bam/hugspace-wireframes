@@ -6,7 +6,7 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 /* Headings: Wellfleet at 400 (its only weight). It has no Cyrillic, so Ukrainian and Russian fall back to Bricolage Grotesque. */
 .hs-display{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-weight:400}
 /* Button */
-.hs-btn{display:inline-block;white-space:nowrap;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:18px 30px;border-radius:var(--radius-pill);border:0;background:var(--primary);color:var(--ink);text-decoration:none;cursor:pointer}
+.hs-btn{display:inline-block;white-space:nowrap;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:18px 30px;border-radius:var(--radius-pill);border:0;background:var(--primary);color:var(--white);text-decoration:none;cursor:pointer}
 .hs-btn-dark{background:var(--primary-dark);color:var(--white)}
 .hs-btn-outline{background:transparent;box-shadow:inset 0 0 0 1.5px var(--primary-dark);color:var(--primary-dark)}
 .hs-btn:focus-visible{outline:2px solid var(--primary-dark);outline-offset:3px}
@@ -280,13 +280,24 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:767px){.kind{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;min-height:76px}.kind .hs-icon{width:44px;height:44px}.kind .hs-icon svg{width:22px;height:22px}.kind .desc{display:none}.kind .go{margin:0 0 0 auto}}
 
 /* GroupCard */
-.gcard{container:gcard/inline-size;height:100%;background:var(--white);border:1px solid var(--gray);border-radius:var(--radius-md);padding:28px}
-.gcard-in{display:flex;flex-direction:column;gap:20px;height:100%}
+/* GroupCard: one group at a glance, in one column. Eyebrow and title, the next-session strip, the description, facts with icons, then the leader and the actions pinned to the bottom so cards in a row line up. */
+.gcard{container:gcard/inline-size;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;background:var(--white);border:1px solid var(--gray);border-radius:var(--radius-md);padding:28px}
+.gc-head{display:flex;flex-direction:column;gap:10px}
+.gcard h3{margin:0}
+.gcard a:not(.hs-btn){color:var(--primary-dark)}
 .gcard h3 a{text-decoration:none}
 .gcard h3 a:hover{text-decoration:underline}
-.gc-side{display:flex;flex-direction:column;gap:18px;flex:1}
-.gc-acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-@container gcard (min-width:520px){.gcard-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 32px}}
+.gc-next{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--primary-pale);color:var(--primary-dark)}
+.gc-next svg{flex:none;width:24px;height:24px}
+.gc-next-l{display:block;font-size:13px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary)}
+.gc-next-d{display:block;font-size:18px;line-height:26px;font-weight:600}
+.gc-desc{margin:0;color:var(--secondary)}
+.hs-facts.gc-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 24px;font-size:15px;line-height:22px}
+.gc-facts li{align-items:flex-start}
+@container gcard (min-width:480px){.hs-facts.gc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gc-foot{margin-top:auto;display:flex;flex-direction:column;gap:20px;padding-top:20px;border-top:1px solid var(--gray)}
+.gc-acts{display:flex;flex-wrap:wrap;gap:12px}
+.gc-acts .hs-btn{flex:1 1 auto}
 @container site (max-width:767px){.gcard{padding:22px}}
 
 /* Avatar: a round photo, or its placeholder; a stack of them overlaps */
