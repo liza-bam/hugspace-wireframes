@@ -1,10 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Wellfleet&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap");
 body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:var(--white)}
 .hs-row{display:flex;flex-wrap:wrap;gap:var(--space-small);align-items:center;padding:var(--space-medium);box-sizing:border-box}
 .hs-light{background:var(--primary-light)}
 .hs-pale{background:var(--primary-pale)}
-/* Headings: Wellfleet at 400 (its only weight). It has no Cyrillic, so Ukrainian and Russian fall back to Bricolage Grotesque. */
-.hs-display{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-weight:400}
+/* Headings: Anton at 400 (its only weight), heavy and narrow like the logo lettering. It has no Cyrillic, so Ukrainian and Russian letters use Oswald Bold, its closest match. */
+.hs-display{font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-weight:400}
 /* Button */
 .hs-btn{display:inline-block;white-space:nowrap;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:18px 30px;border-radius:var(--radius-pill);border:0;background:var(--primary);color:var(--white);text-decoration:none;cursor:pointer}
 .hs-btn-dark{background:var(--primary-dark);color:var(--white)}
@@ -25,13 +25,13 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 /* Feature card */
 .hs-feature{border-radius:var(--radius-md);background:var(--primary-light);color:var(--primary-dark);padding:var(--space-medium);display:flex;flex-direction:column;gap:var(--space-small);max-width:280px}
 .hs-feature .hs-icon{background:var(--white);color:var(--primary-dark);box-shadow:none}
-.hs-feature h6{margin:0;font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-size:20px;line-height:24px;font-weight:400}
+.hs-feature h6{margin:0;font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-size:20px;line-height:24px;font-weight:400}
 .hs-feature p{margin:0;font-size:16px;line-height:24px}
 /* Cause card */
 .hs-cause{border-radius:var(--radius-md);background:var(--white);border:1px solid var(--gray);overflow:hidden;max-width:340px}
 .hs-cause-img{height:160px;background:var(--primary);border-radius:var(--radius-md) var(--radius-md) 0 0}
 .hs-cause-body{padding:var(--space-medium);display:flex;flex-direction:column;gap:var(--space-small)}
-.hs-cause h5{margin:0;font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-size:24px;line-height:28.8px;font-weight:400}
+.hs-cause h5{margin:0;font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-size:24px;line-height:28.8px;font-weight:400}
 .hs-cause p{margin:0;color:var(--secondary)}
 .hs-bar{height:8px;border-radius:var(--radius-pill);background:var(--primary-light);overflow:hidden}
 .hs-bar span{display:block;height:100%;background:var(--primary-dark);border-radius:var(--radius-pill)}
@@ -39,7 +39,7 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .hs-meta b{color:var(--primary-dark);font-weight:600}
 /* Stat */
 .hs-stat{display:flex;flex-direction:column;gap:4px;color:var(--primary-dark)}
-.hs-stat strong{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-size:56px;line-height:67.2px;font-weight:400;color:var(--primary-dark)}
+.hs-stat strong{font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-size:56px;line-height:67.2px;font-weight:400;color:var(--primary-dark)}
 .hs-stat span{font-size:16px;line-height:24px;color:var(--secondary)}
 /* Newsletter */
 .hs-news{display:flex;gap:var(--space-small);max-width:520px}
@@ -48,7 +48,7 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .hs-input:focus-visible{outline:2px solid var(--primary-dark);outline-offset:3px}
 /* Navbar */
 .hs-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-xmedium);padding:var(--space-small) var(--space-medium);background:var(--white);border-bottom:1px solid var(--gray);color:var(--primary-dark)}
-.hs-nav-brand{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-size:24px;line-height:28.8px;font-weight:400}
+.hs-nav-brand{font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-size:24px;line-height:28.8px;font-weight:400}
 .hs-nav-links{display:flex;gap:var(--space-xmedium);font-size:16px}
 .hs-nav-links a{white-space:nowrap;color:var(--primary-dark);text-decoration:none}
 /* Screen-reader-only text */
@@ -180,9 +180,9 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:767px){.hide-p{display:none!important}}
 [hidden]{display:none!important}
 
-/* Text styles: headings in Wellfleet 400, body in Bricolage Grotesque */
+/* Text styles: headings in Anton 400, body in Bricolage Grotesque */
 .page h1,.page h2,.page h3,.page h4,.page h5{margin:0;line-height:1.2;text-wrap:balance}
-.t1,.t2,.t3,.t4,.t5{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-weight:400}
+.t1,.t2,.t3,.t4,.t5{font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-weight:400}
 .t1{font-size:56px;line-height:1.1!important}
 .t2{font-size:42px;line-height:1.15!important}
 .t3{font-size:28px}
@@ -280,25 +280,42 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:767px){.kind{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;min-height:76px}.kind .hs-icon{width:44px;height:44px}.kind .hs-icon svg{width:22px;height:22px}.kind .desc{display:none}.kind .go{margin:0 0 0 auto}}
 
 /* GroupCard */
-/* GroupCard: one group at a glance, in one column. Eyebrow and title, the next-session strip, the description, facts with icons, then the leader and the actions pinned to the bottom so cards in a row line up. */
-.gcard{container:gcard/inline-size;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;background:var(--white);border:1px solid var(--gray);border-radius:var(--radius-md);padding:28px}
-.gc-head{display:flex;flex-direction:column;gap:10px}
+/* GroupCard: only what a person needs to choose a group, nothing more.
+   A coloured band with the category and an Open/Waitlist chip; the leader's photo overlapping the band, with name and role;
+   the title; the description cut to two lines; one short line of at most two facts; then the next date and one button.
+   Theme, size, length and pricing details belong on the group page, not here.
+   Band: primary-light (default) or warm (.gcard-warm). primary-dark text on both passes AA (6.9:1 and 5.1:1). */
+.gcard{container:gcard/inline-size;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--gray);border-radius:var(--radius-md);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.gcard:hover,.gcard:focus-within{box-shadow:var(--shadow-panel);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover,.gcard:focus-within{transform:none}}
+.gc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 24px;background:var(--primary-light)}
+.gcard:has(.gc-lead) .gc-top{padding-bottom:44px}
+.gcard-warm .gc-top{background:var(--warm)}
+.gc-top .hs-eyebrow{color:var(--primary-dark)}
+.gc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:var(--radius-pill);background:var(--white);font-size:14px;line-height:20px;font-weight:600;color:var(--primary-dark)}
+.gc-chip::before{content:"";width:8px;height:8px;border-radius:var(--radius-round);background:var(--primary-dark)}
+.gc-chip-wait{color:var(--secondary)}
+.gc-chip-wait::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--secondary)}
+.gc-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 24px 24px}
+.gc-lead{display:flex;align-items:flex-start;gap:12px;margin:-56px 0 4px}
+.gc-lead .ph{box-shadow:0 0 0 4px var(--white)}
+.gc-lead .phs .ph+.ph{margin-left:-14px}
+.gc-lead-t{display:flex;flex-direction:column;padding-top:38px;font-size:15px;line-height:20px;color:var(--secondary)}
+.gc-lead-t b,.gc-lead-t a{font-weight:600;color:var(--ink)}
+.ph.ph-in{display:inline-grid;place-items:center;background:var(--primary-dark);color:var(--white);font-size:18px;font-weight:600}
 .gcard h3{margin:0}
-.gcard a:not(.hs-btn){color:var(--primary-dark)}
-.gcard h3 a{text-decoration:none}
+.gcard h3 a{color:inherit;text-decoration:none}
 .gcard h3 a:hover{text-decoration:underline}
-.gc-next{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--primary-pale);color:var(--primary-dark)}
-.gc-next svg{flex:none;width:24px;height:24px}
-.gc-next-l{display:block;font-size:13px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary)}
-.gc-next-d{display:block;font-size:18px;line-height:26px;font-weight:600}
-.gc-desc{margin:0;color:var(--secondary)}
-.hs-facts.gc-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 24px;font-size:15px;line-height:22px}
-.gc-facts li{align-items:flex-start}
-@container gcard (min-width:480px){.hs-facts.gc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gc-foot{margin-top:auto;display:flex;flex-direction:column;gap:20px;padding-top:20px;border-top:1px solid var(--gray)}
-.gc-acts{display:flex;flex-wrap:wrap;gap:12px}
-.gc-acts .hs-btn{flex:1 1 auto}
-@container site (max-width:767px){.gcard{padding:22px}}
+.gc-desc{margin:0;color:var(--secondary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.hs-facts.gc-meta{gap:6px 20px;font-size:15px;line-height:22px}
+.gc-meta svg{width:18px;height:18px}
+.gc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 24px;border-top:1px solid var(--gray)}
+.gc-when{display:flex;align-items:center;gap:10px;margin:0;color:var(--primary-dark)}
+.gc-when svg{flex:none;width:22px;height:22px}
+.gc-when b{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--ink)}
+.gc-when small{display:block;font-size:14px;line-height:20px;color:var(--secondary)}
+.gc-foot .hs-btn{flex:none}
+@container gcard (max-width:400px){.gc-foot{flex-direction:column;align-items:stretch}.gc-foot .hs-btn{text-align:center;justify-content:center}.gc-top{padding-inline:20px}.gc-body{padding-inline:20px}.gc-foot{padding-inline:20px}.gc-lead .ph{width:52px;height:52px}.gc-lead .phs .ph+.ph{margin-left:-12px}}
 
 /* Avatar: a round photo, or its placeholder; a stack of them overlaps */
 .who{display:flex;align-items:center;gap:12px}
@@ -411,7 +428,7 @@ details[open]>summary .fold-ico::after{display:none}
 
 /* Story: a quote from someone who joined */
 .story{background:var(--primary-pale);border-radius:var(--radius-lg);padding:36px;display:flex;flex-direction:column;gap:16px}
-.story blockquote{font-family:var(--font-display,"Wellfleet","Bricolage Grotesque",system-ui,sans-serif);font-size:22px;line-height:1.45;font-weight:400}
+.story blockquote{font-family:var(--font-display,"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif);font-size:22px;line-height:1.45;font-weight:400}
 @container site (max-width:767px){.story{padding:24px}.story blockquote{font-size:19px}}
 
 /* RoleCard: a volunteer role that opens to its details */

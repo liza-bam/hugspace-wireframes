@@ -15,7 +15,7 @@
   --secondary:#576770;--warm:#f6c3a8;
   --white:#ffffff;--ink:#1d2a2e;--gray:#dfe6e8;--edge:#6f7d84;--light-gray:#fdfdfd;
   --font-sans:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-display:"Wellfleet","Bricolage Grotesque",system-ui,sans-serif;
+  --font-display:"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif;
   --space-small:12px;--space-medium:25px;--space-xmedium:32px;--space-large:50px;--space-xlarge:100px;--container:1200px;
   --radius-sm:8px;--radius-md:12px;--radius-lg:25px;--radius-pill:50px;--radius-round:50%;
   --shadow-panel:0px 12px 32px 0px rgba(43,84,90,.14)}
