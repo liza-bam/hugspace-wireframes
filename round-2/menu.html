@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Menu · Hugspace</title>
-<link rel="stylesheet" href="ds/hugspace/components/bundle.css?v=15">
-<link rel="stylesheet" href="site.css?v=15">
+<link rel="stylesheet" href="ds/hugspace/components/bundle.css?v=16">
+<link rel="stylesheet" href="site.css?v=16">
 </head>
 <body>
 <div class="hs-site">
@@ -44,7 +44,30 @@
     </div>
   </div>
 </div>
+<dialog class="book-dlg" id="book-dlg" aria-labelledby="bd-h">
+  <div class="sheet">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <h2 id="bd-h" class="t4">Book a free call</h2>
+      <form method="dialog"><button class="ibtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></form>
+    </div>
+    <p class="muted">A friendly ear waiting to listen, understand, and support you without any judgment. In Ukrainian, Russian or English.</p>
+    <div class="acuity" role="group" aria-label="Booking calendar, Acuity Scheduling">
+      <p class="small b">Pick a day</p>
+      <div class="days" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="small b">Pick a time</p>
+      <div class="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="hint">Times show in your own time zone.</p>
+    </div>
+    <p class="hint">In danger right now? Call <a class="lnk" href="tel:911">911</a>.</p>
+    <div class="sheet-foot">
+      <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call now</a>
+      <a class="hs-btn hs-btn-dark btn-s" href="#">Book this time</a>
+    </div>
+  </div>
+</dialog>
 </div>
 </div>
+<script src="book.js"></script>
 </body>
 </html>

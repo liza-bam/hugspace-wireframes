@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Who we are · Hugspace</title>
-<link rel="stylesheet" href="ds/hugspace/components/bundle.css?v=15">
-<link rel="stylesheet" href="site.css?v=15">
+<link rel="stylesheet" href="ds/hugspace/components/bundle.css?v=16">
+<link rel="stylesheet" href="site.css?v=16">
 </head>
 <body>
 <div class="hs-site">
@@ -157,13 +157,13 @@
 <div class="wrap">
   <h2 id="partners-h" class="t2" style="margin-bottom: 32px">Our partners</h2>
   <ul class="logos" style="list-style: none; padding: 0">
-    <li class="logo-box" style="margin: 0">Warmline</li>
-    <li class="logo-box" style="margin: 0">Ukraine Liberty Fund</li>
-    <li class="logo-box" style="margin: 0">Hearts for Ukraine</li>
-    <li class="logo-box" style="margin: 0">Under a Kind Roof</li>
-    <li class="logo-box" style="margin: 0">Mental Health SF</li>
-    <li class="logo-box" style="margin: 0"><span>hmir.org <span class="tbc">[name]</span></span></li>
-    <li class="logo-box" style="margin: 0"><span>cirh.phi.org <span class="tbc">[name]</span></span></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/warmline.png" alt="Warmline"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/ukraine-liberty-fund.png" alt="Ukraine Liberty Fund"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/hearts-for-ukraine.png" alt="Hearts for Ukraine"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/under-a-kind-roof.png" alt="Under a Kind Roof"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/mental-health-association-sf.png" alt="Mental Health Association of San Francisco"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/human-migration-institute.png" alt="Human Migration Institute"></li>
+    <li class="logo-box" style="margin: 0"><img src="img/partners/center-for-immigrant-and-refugee-health.png" alt="Center for Immigrant and Refugee Health"></li>
   </ul>
   <p style="margin-top: 24px"><a class="lnk" href="partners.html">Become a partner</a></p>
 </div>
@@ -253,7 +253,30 @@
   <a class="hs-btn hs-btn-dark btn-s" href="book.html">Get support</a>
 </div>
 
+<dialog class="book-dlg" id="book-dlg" aria-labelledby="bd-h">
+  <div class="sheet">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <h2 id="bd-h" class="t4">Book a free call</h2>
+      <form method="dialog"><button class="ibtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></form>
+    </div>
+    <p class="muted">A friendly ear waiting to listen, understand, and support you without any judgment. In Ukrainian, Russian or English.</p>
+    <div class="acuity" role="group" aria-label="Booking calendar, Acuity Scheduling">
+      <p class="small b">Pick a day</p>
+      <div class="days" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="small b">Pick a time</p>
+      <div class="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="hint">Times show in your own time zone.</p>
+    </div>
+    <p class="hint">In danger right now? Call <a class="lnk" href="tel:911">911</a>.</p>
+    <div class="sheet-foot">
+      <a class="hs-btn hs-btn-outline btn-s btn-ico" href="tel:+18002078939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Call now</a>
+      <a class="hs-btn hs-btn-dark btn-s" href="#">Book this time</a>
+    </div>
+  </div>
+</dialog>
 </div>
 </div>
+<script src="book.js"></script>
 </body>
 </html>

@@ -225,7 +225,8 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .topbar a{color:var(--primary-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* Header: logo, main links, language menu, Donate, the main button, the menu button */
-.hdr{background:var(--white)}
+/* A soft shadow under the header divides it from the page body */
+.hdr{position:relative;z-index:2;background:var(--white);box-shadow:0 6px 18px -6px rgba(43,84,90,.16)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
 .logo img{display:block;width:52px;height:52px}
@@ -246,7 +247,7 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:767px){.bbar{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;z-index:20;padding:12px var(--pad-x);background:var(--white);border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:0px -8px 24px 0px rgba(43,84,90,.10)}}
 
 /* Footer */
-.ftr{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 32px;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.ftr{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 32px}
 .ftr .logo img{width:88px;height:88px}
 .ftr h2{font-family:var(--font-sans);font-size:17px;font-weight:600;margin-bottom:14px}
 .ftr ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -256,7 +257,7 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .ftr .legal{margin-top:32px;padding-top:24px;border-top:1px solid rgba(43,84,90,.25);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px}
 .hs-news{flex-wrap:wrap}
 .hs-news .hs-input{min-width:0;flex:1 1 170px}
-@container site (max-width:767px){.ftr{padding:56px 0 28px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}.ftr .sos{margin-top:36px}.ftr .logo img{width:72px;height:72px}}
+@container site (max-width:767px){.ftr{padding:56px 0 28px}.ftr .sos{margin-top:36px}.ftr .logo img{width:72px;height:72px}}
 
 /* Hero with the booking panel */
 .hero{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 88px}
@@ -305,10 +306,12 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:1199px){.bg-waves{padding-bottom:calc(var(--sec) + 30cqw)}}
 @container site (max-width:767px){.bg-waves{padding-bottom:calc(24px + 42cqw)}}
 /* Inner page tops stay compact, as tall as their content: the hills shrink to a corner picture at the
-   bottom right instead of setting the height. Only the home hero carries them full width. */
-.sec-top.bg-waves{background-size:44% auto;padding-bottom:var(--sec)}
-@container site (max-width:1199px){.sec-top.bg-waves{background-size:56% auto;padding-bottom:calc(var(--sec) + 12cqw)}}
-@container site (max-width:767px){.sec-top.bg-waves{background-size:100% auto;padding-bottom:calc(24px + 28cqw)}}
+   bottom right instead of setting the height. Only the home hero carries them full width.
+   The picture's left edge fades into the white so the hills never look cut off. */
+.sec-top.bg-waves{position:relative;isolation:isolate;background:var(--white);padding-bottom:var(--sec)}
+.sec-top.bg-waves::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../assets/backgrounds/hero-waves.webp) no-repeat right bottom/44% auto;-webkit-mask-image:linear-gradient(90deg,transparent 56%,#000 74%),linear-gradient(0deg,transparent,#000 72px);mask-image:linear-gradient(90deg,transparent 56%,#000 74%),linear-gradient(0deg,transparent,#000 72px);-webkit-mask-composite:source-in;mask-composite:intersect}
+@container site (max-width:1199px){.sec-top.bg-waves{padding-bottom:calc(var(--sec) + 12cqw)}.sec-top.bg-waves::before{background-size:56% auto;-webkit-mask-image:linear-gradient(90deg,transparent 44%,#000 66%),linear-gradient(0deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent 44%,#000 66%),linear-gradient(0deg,transparent,#000 64px)}}
+@container site (max-width:767px){.sec-top.bg-waves{padding-bottom:calc(24px + 28cqw)}.sec-top.bg-waves::before{background-size:100% auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 40px);mask-image:linear-gradient(0deg,transparent,#000 40px)}}
 
 /* HelpCard: a big link to one kind of help */
 .kind{display:flex;flex-direction:column;gap:14px;height:100%;padding:28px;border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-card);color:var(--primary-dark);text-decoration:none;transition:box-shadow .2s,transform .2s}
@@ -465,7 +468,8 @@ details[open]>summary .fold-ico::after{display:none}
 
 /* LogoGrid: partner logos */
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.logo-box{min-height:88px;border-radius:var(--radius-md);border:1.5px dashed var(--edge);display:grid;place-items:center;padding:12px;text-align:center;font-size:14px;font-weight:500;background:var(--white)}
+.logo-box{min-height:104px;border-radius:var(--radius-md);display:grid;place-items:center;padding:16px 20px;text-align:center;font-size:14px;font-weight:500;background:var(--white);box-shadow:var(--shadow-card)}
+.logo-box img{display:block;max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
 
 /* Story: a quote from someone who joined */
 .story{background:var(--warm);color:var(--ink);border-radius:var(--radius-lg);padding:36px;display:flex;flex-direction:column;gap:16px}
@@ -510,6 +514,16 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .sheet-foot{position:sticky;bottom:-24px;background:var(--white);padding:14px 0 0;box-shadow:0 -12px 12px -8px rgba(43,84,90,.10);display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 .scrim.scrim-page{width:auto;height:100vh;height:100dvh}
 @container site (min-width:768px){.scrim.scrim-page{align-items:center;justify-content:center}.scrim-page .sheet{width:min(560px,100%);border-radius:var(--radius-lg)}}
+/* BookingSheet: the booking form in a pop-up. Every booking button on every page opens it where you are,
+   with no page change: a centered panel on desktop and tablet, a sheet rising from the bottom on phones.
+   Close with the X, Escape or a click outside it. */
+.book-dlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;background:transparent;overflow:visible;color:var(--primary-dark)}
+.book-dlg::backdrop{background:rgba(31,61,66,.55)}
+.book-dlg .sheet{max-height:calc(100dvh - 48px);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:24px 28px 28px}
+.book-dlg .sheet .grab{display:none}
+.book-dlg .sheet-foot{bottom:-28px}
+html:has(.book-dlg[open]){overflow:hidden}
+@container site (max-width:767px){.book-dlg{width:100vw;max-height:94dvh;margin:auto 0 0}.book-dlg .sheet{max-height:94dvh;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:12px 20px 24px}.book-dlg .sheet .grab{display:block}.book-dlg .sheet-foot{bottom:-24px}}
 .mnav{list-style:none;padding:0!important;display:flex;flex-direction:column;gap:6px}
 .mnav li{margin:0!important}
 .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:var(--radius-md);background:var(--primary-pale);font-size:20px;font-weight:600;text-decoration:none}
