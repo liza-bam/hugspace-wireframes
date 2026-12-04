@@ -260,9 +260,11 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 
 /* Hero with the booking panel */
 .hero{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 88px}
-.hero .lead{color:var(--ink);max-width:34ch}
+/* Hero text is one color, the title's primary-dark (8.3:1 on white), and every line stays the lead's width so none runs onto the waves */
+.hero .lead{max-width:34ch}
+.hero .read{max-width:38ch}
 .hero-text{align-self:center}
-/* Hero type stays plain: the lead in ink broken into short lines.
+/* Hero type stays plain: one color, short lines.
    No decoration on words: no highlighter, dashes or icon badges. */
 /* FactBand: the four facts (free, remote, where, languages) in one calm strip right under the home hero */
 .fact-band{padding:28px 0;background:var(--primary-pale)}
