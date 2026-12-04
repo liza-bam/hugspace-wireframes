@@ -514,9 +514,10 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .sheet-foot{position:sticky;bottom:-24px;background:var(--white);padding:14px 0 0;box-shadow:0 -12px 12px -8px rgba(43,84,90,.10);display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
 .scrim.scrim-page{width:auto;height:100vh;height:100dvh}
 @container site (min-width:768px){.scrim.scrim-page{align-items:center;justify-content:center}.scrim-page .sheet{width:min(560px,100%);border-radius:var(--radius-lg)}}
-/* BookingSheet: the booking form in a pop-up. Every booking button on every page opens it where you are,
-   with no page change: a centered panel on desktop and tablet, a sheet rising from the bottom on phones.
-   Close with the X, Escape or a click outside it. */
+/* Pop-up (BookingSheet and InfoSheet), class book-dlg. BookingSheet: every booking button on every page opens the
+   booking form where you are, with no page change. InfoSheet: a help card opens a short pop-up with that service's
+   own text, and its main button goes on to the real place. A centered panel on desktop and tablet, a sheet rising
+   from the bottom on phones. Close with the X, the Close button, Escape or a click outside it. */
 .book-dlg{width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;background:transparent;overflow:visible;color:var(--primary-dark)}
 .book-dlg::backdrop{background:rgba(31,61,66,.55)}
 .book-dlg .sheet{max-height:calc(100dvh - 48px);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:24px 28px 28px}
