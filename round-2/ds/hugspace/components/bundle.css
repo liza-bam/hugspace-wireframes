@@ -284,13 +284,13 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 @container site (max-width:767px){.bg-waves,.sec-top.bg-waves{padding-bottom:calc(24px + 42cqw)}}
 
 /* HelpCard: a big link to one kind of help */
-.kind{display:flex;flex-direction:column;gap:14px;height:100%;padding:28px;border-radius:var(--radius-lg);background:var(--primary-pale);color:var(--primary-dark);text-decoration:none;transition:box-shadow .2s,transform .2s,background-color .2s}
+.kind{display:flex;flex-direction:column;gap:14px;height:100%;padding:28px;border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-card);color:var(--primary-dark);text-decoration:none;transition:box-shadow .2s,transform .2s}
 .kind .hs-icon{background:var(--warm);color:var(--ink);width:56px;height:56px}
 .kind .hs-icon svg{width:26px;height:26px}
 .kind .kt{display:flex;flex-direction:column;gap:6px}
 .kind .cnt{font-size:14px;font-weight:600}
 .kind .go{margin-top:auto;font-weight:600;font-size:22px;line-height:1}
-.kind:hover{background:var(--white);box-shadow:var(--shadow-panel);transform:translateY(-3px)}
+.kind:hover{box-shadow:var(--shadow-panel);transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.kind{transition:none}.kind:hover{transform:none}}
 @container site (max-width:767px){.kind{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;min-height:76px}.kind .hs-icon{width:44px;height:44px}.kind .hs-icon svg{width:22px;height:22px}.kind .desc{display:none}.kind .go{margin:0 0 0 auto}}
 
