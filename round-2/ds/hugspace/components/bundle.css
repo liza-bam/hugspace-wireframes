@@ -302,9 +302,13 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
    The image runs the full width along the bottom; text sits on its white upper left. On tablet and phone
    the section grows at the bottom so the hills show below the content instead of under it. */
 .bg-waves{background:var(--white) url(../assets/backgrounds/hero-waves.webp) no-repeat right bottom/100% auto}
-.sec-top.bg-waves{padding-bottom:calc(var(--sec) + 14cqw)}
-@container site (max-width:1199px){.bg-waves,.sec-top.bg-waves{padding-bottom:calc(var(--sec) + 30cqw)}}
-@container site (max-width:767px){.bg-waves,.sec-top.bg-waves{padding-bottom:calc(24px + 42cqw)}}
+@container site (max-width:1199px){.bg-waves{padding-bottom:calc(var(--sec) + 30cqw)}}
+@container site (max-width:767px){.bg-waves{padding-bottom:calc(24px + 42cqw)}}
+/* Inner page tops stay compact, as tall as their content: the hills shrink to a corner picture at the
+   bottom right instead of setting the height. Only the home hero carries them full width. */
+.sec-top.bg-waves{background-size:44% auto;padding-bottom:var(--sec)}
+@container site (max-width:1199px){.sec-top.bg-waves{background-size:56% auto;padding-bottom:calc(var(--sec) + 12cqw)}}
+@container site (max-width:767px){.sec-top.bg-waves{background-size:100% auto;padding-bottom:calc(24px + 28cqw)}}
 
 /* HelpCard: a big link to one kind of help */
 .kind{display:flex;flex-direction:column;gap:14px;height:100%;padding:28px;border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow-card);color:var(--primary-dark);text-decoration:none;transition:box-shadow .2s,transform .2s}
