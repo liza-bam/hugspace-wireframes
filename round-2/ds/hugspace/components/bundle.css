@@ -262,9 +262,14 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .hero{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 88px}
 .hero .lead{color:var(--ink);max-width:34ch}
 .hero-text{align-self:center}
-/* Hero type stays plain: the lead in ink broken into short lines, the faces a size up.
+/* Hero type stays plain: the lead in ink broken into short lines.
    No decoration on words: no highlighter, dashes or icon badges. */
-.hero .faces p{font-size:17px}
+/* FactBand: the four facts (free, remote, where, languages) in one calm strip right under the home hero */
+.fact-band{padding:28px 0;background:var(--primary-pale)}
+.fact-band .hs-facts{justify-content:space-between;gap:16px 32px;font-size:18px;line-height:26px;font-weight:500;color:var(--ink)}
+.fact-band .hs-facts svg{width:24px;height:24px}
+@container site (max-width:1199px){.fact-band .hs-facts{justify-content:flex-start;gap:14px 40px}}
+@container site (max-width:767px){.fact-band{padding:20px 0}.fact-band .hs-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;font-size:16px;line-height:22px}.fact-band .hs-facts li{align-items:flex-start}}
 .book{background:var(--white);color:var(--primary-dark);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card)}
 .acuity{border:1.5px dashed var(--edge);border-radius:var(--radius-md);padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--primary-pale)}
 /* Faces: real people, overlapping round photos in peach rings, with one line about them */
