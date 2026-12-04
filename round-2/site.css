@@ -17,6 +17,7 @@
   --font-sans:"Bricolage Grotesque",system-ui,sans-serif;
   --font-display:"Anton","Oswald","Bricolage Grotesque",system-ui,sans-serif;
   --space-small:12px;--space-medium:25px;--space-xmedium:32px;--space-large:50px;--space-xlarge:100px;--container:1200px;
-  --radius-sm:8px;--radius-md:12px;--radius-lg:25px;--radius-pill:50px;--radius-round:50%;
+  --radius-xs:8px;--radius-sm:12px;--radius-md:20px;--radius-lg:32px;--radius-xl:48px;--radius-pill:50px;--radius-round:50%;
+  --shadow-card:0px 2px 6px 0px rgba(43,84,90,.05),0px 12px 28px 0px rgba(43,84,90,.08);
   --shadow-panel:0px 12px 32px 0px rgba(43,84,90,.14)}
 html,body{margin:0}
