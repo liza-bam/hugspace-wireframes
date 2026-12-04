@@ -262,14 +262,8 @@ body{margin:0;font-family:var(--font-sans);color:var(--primary-dark);background:
 .hero{background:var(--primary-light);color:var(--primary-dark);padding:72px 0 88px}
 .hero .lead{color:var(--ink);max-width:34ch}
 .hero-text{align-self:center}
-/* Warm hero type: a peach dash before the label, a peach highlighter under one word of the title,
-   the lead in ink broken into short lines, the facts in peach circles, the faces a size up */
-.hero .hs-eyebrow{flex-wrap:nowrap;gap:12px}
-.hero .hs-eyebrow::before{content:"";flex:none;align-self:flex-start;margin-top:9px;width:28px;height:4px;border-radius:var(--radius-pill);background:var(--warm)}
-.hl{padding:0 .06em;background:linear-gradient(transparent 60%,var(--warm) 60%,var(--warm) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero .hs-facts{gap:12px 22px;color:var(--ink)}
-.hero .hs-facts li{gap:10px}
-.hero .hs-facts svg{box-sizing:content-box;width:18px;height:18px;padding:8px;border-radius:var(--radius-round);background:var(--warm);color:var(--ink)}
+/* Hero type stays plain: the lead in ink broken into short lines, the faces a size up.
+   No decoration on words: no highlighter, dashes or icon badges. */
 .hero .faces p{font-size:17px}
 .book{background:var(--white);color:var(--primary-dark);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card)}
 .acuity{border:1.5px dashed var(--edge);border-radius:var(--radius-md);padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--primary-pale)}
